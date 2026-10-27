@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\HouseholdController;
 use App\Http\Controllers\Api\CollectionScheduleController;
+use App\Http\Controllers\Api\WasteReportController;
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
@@ -63,5 +64,27 @@ Route::middleware(['auth:sanctum'])->group(function () {
     Route::get('/collector/collection-schedules', [
         CollectionScheduleController::class, 'assigned'
     ])->middleware('role:collector');
+
+    
+Route::middleware('role:household')->group(function () {
+    Route::post('/waste-reports', [
+        WasteReportController::class, 'store'
+    ]);
+
+    Route::get('/my-waste-reports', [
+        WasteReportController::class, 'myReports'
+    ]);
+});
+
+Route::middleware('role:menro')->group(function () {
+    Route::get('/waste-reports', [
+        WasteReportController::class, 'index'
+    ]);
+
+    Route::put('/waste-reports/{wasteReport}/review', [
+        WasteReportController::class, 'review'
+    ]);
+});
+
 
 });
