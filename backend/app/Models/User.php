@@ -10,6 +10,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Laravel\Sanctum\HasApiTokens;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable(['name', 'email', 'password', 'role'])]
 #[Hidden(['password', 'remember_token'])]
@@ -34,4 +35,21 @@ class User extends Authenticatable
     {
         return $this->hasOne(Household::class);
     }
+    public function createdCollectionSchedules(): HasMany
+    {
+        return $this->hasMany(
+        \App\Models\CollectionSchedule::class,
+        'created_by'
+    );
+    }
+
+    public function assignedCollectionSchedules(): HasMany
+    {
+        return $this->hasMany(
+        \App\Models\CollectionSchedule::class,
+        'collector_id'
+    );
+    }
+
+
 }
