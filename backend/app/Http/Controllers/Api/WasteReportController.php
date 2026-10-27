@@ -1,0 +1,89 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Http\Controllers\Controller;
+use App\Models\WasteReport;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
+
+class WasteReportController extends Controller
+{
+    // MENRO: maview ang report ng mga pipolism
+    public function index()
+    {
+        $reports = WasteReport::with('household.user')
+            ->latest()
+            ->get();
+
+        return response()->json($reports);
+    }
+
+    // Household: Submit ang report ng pipol
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'waste_type' => [
+                'required',
+                Rule::in([
+                    'biodegradable',
+                    'recyclable',
+                    'residual',
+                    'hazardous',
+                ]),
+            ],
+            'quantity_kg' => ['required', 'numeric', 'gt:0', 'max:999999'],
+            'description' => ['nullable', 'string', 'max:2000'],
+        ]);
+
+        $household = $request->user()->household;
+
+        if (!$household) {
+            return response()->json([
+                'message' => 'Household profile not found.',
+            ], 404);
+        }
+
+        $report = $household->wasteReports()->create($validated);
+
+        return response()->json([
+            'message' => 'Waste report submitted successfully.',
+            'data' => $report,
+        ], 201);
+    }
+
+    // Household: View sariling report ng pipol
+    public function myReports(Request $request)
+    {
+        $household = $request->user()->household;
+
+        if (!$household) {
+            return response()->json([
+                'message' => 'Household profile not found.',
+            ], 404);
+        }
+
+        return response()->json(
+            $household->wasteReports()->latest()->get()
+        );
+    }
+
+    // MENRO: edi iview ni admin
+    public function review(Request $request, WasteReport $wasteReport)
+    {
+        $validated = $request->validate([
+            'status' => [
+                'required',
+                Rule::in(['approved', 'rejected']),
+            ],
+            'menro_remarks' => ['nullable', 'string', 'max:2000'],
+        ]);
+
+        $wasteReport->update($validated);
+
+        return response()->json([
+            'message' => 'Waste report reviewed successfully.',
+            'data' => $wasteReport,
+        ]);
+    }
+}
