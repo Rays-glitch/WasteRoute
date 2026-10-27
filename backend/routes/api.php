@@ -4,6 +4,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\HouseholdController;
+use App\Http\Controllers\Api\CollectionScheduleController;
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
@@ -33,4 +34,34 @@ Route::middleware(['auth:sanctum'])->group(function () {
             'message' => 'Collector access granted.',
         ]);
     })->middleware('role:collector');
+
+    
+    // MENRO: Manage collection schedules
+    Route::middleware('role:menro')->group(function () {
+        Route::get('/collection-schedules', [
+            CollectionScheduleController::class, 'index'
+        ]);
+
+        Route::post('/collection-schedules', [
+            CollectionScheduleController::class, 'store'
+        ]);
+
+        Route::get('/collection-schedules/{collectionSchedule}', [
+            CollectionScheduleController::class, 'show'
+        ]);
+
+        Route::put('/collection-schedules/{collectionSchedule}', [
+            CollectionScheduleController::class, 'update'
+        ]);
+
+        Route::delete('/collection-schedules/{collectionSchedule}', [
+            CollectionScheduleController::class, 'destroy'
+        ]);
+    });
+
+    // Collector: View assigned schedules lang
+    Route::get('/collector/collection-schedules', [
+        CollectionScheduleController::class, 'assigned'
+    ])->middleware('role:collector');
+
 });
