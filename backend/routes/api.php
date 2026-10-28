@@ -104,6 +104,7 @@ Route::middleware('role:household')->group(function () {
 });
 Route::get('/game/questions', [GameController::class, 'questions']);
 Route::post('/game/start', [GameController::class, 'start']);
+Route::post('/game/answer', [GameController::class, 'submitAnswer']);
 
 });
 
