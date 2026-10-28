@@ -4,62 +4,119 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\GameQuestion;
-use Illuminate\Http\JsonResponse;
+
 use App\Models\GameSession;
-use Illuminate\Http\Request;
+use App\Models\GameSessionQuestion;
 use App\Models\GameAnswer;
+use App\Models\WasteCategory;
+use Illuminate\Http\Request;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\DB;
 
 class GameController extends Controller
 {
-    public function questions(): JsonResponse
-    {
-        $questions = GameQuestion::with('wasteCategory:id,name,slug,bin_color,icon')
-            ->where('is_active', true)
-            ->inRandomOrder()
-            ->get()
-            ->map(function ($question) {
+    public function questions(Request $request): JsonResponse
+{
+    $validated = $request->validate([
+        'game_session_id' => 'required|integer|exists:game_sessions,id',
+    ]);
+
+    $user = $request->user();
+
+    $session = GameSession::where('id', $validated['game_session_id'])
+        ->where('household_id', $user->id)
+        ->firstOrFail();
+
+    $categories = WasteCategory::where('is_active', true)
+        ->get(['id', 'name', 'slug', 'bin_color', 'icon']);
+
+    $questions = $session->sessionQuestions()
+        ->with('gameQuestion.wasteCategory')
+        ->get()
+        ->map(function ($sessionQuestion) use ($categories) {
+            $question = $sessionQuestion->gameQuestion;
+
+            return [
+                'id' => $question->id,
+                'question_order' => $sessionQuestion->question_order,
+                'question' => $question->question,
+                'waste_item' => $question->waste_item,
+                'image' => $question->image,
+                'difficulty' => $question->difficulty,
+                'points' => $question->points,
+                'categories' => $categories,
+            ];
+        });
+
+    return response()->json([
+        'message' => 'Game questions retrieved successfully.',
+        'data' => [
+            'game_session_id' => $session->id,
+            'total_questions' => $session->total_questions,
+            'questions' => $questions,
+        ],
+    ]);
+}
+
+public function start(Request $request): JsonResponse
+{
+    $user = $request->user();
+
+    $questions = GameQuestion::where('is_active', true)
+        ->inRandomOrder()
+        ->get();
+
+    if ($questions->isEmpty()) {
+        return response()->json([
+            'message' => 'No active game questions available.',
+        ], 404);
+    }
+
+    $session = DB::transaction(function () use ($user, $questions) {
+        $session = GameSession::create([
+            'household_id' => $user->id,
+            'total_questions' => $questions->count(),
+            'correct_answers' => 0,
+            'total_points' => 0,
+            'status' => 'in_progress',
+            'started_at' => now(),
+        ]);
+
+        foreach ($questions as $index => $question) {
+            GameSessionQuestion::create([
+                'game_session_id' => $session->id,
+                'game_question_id' => $question->id,
+                'question_order' => $index + 1,
+            ]);
+        }
+
+        return $session;
+    });
+
+    return response()->json([
+        'message' => 'Game session started successfully.',
+        'data' => [
+            'id' => $session->id,
+            'total_questions' => $questions->count(),
+            'status' => $session->status,
+            'started_at' => $session->started_at,
+            'questions' => $questions->map(function ($question, $index) {
                 return [
                     'id' => $question->id,
+                    'question_order' => $index + 1,
                     'question' => $question->question,
                     'waste_item' => $question->waste_item,
                     'image' => $question->image,
                     'difficulty' => $question->difficulty,
                     'points' => $question->points,
-                    'category' => [
-                        'id' => $question->wasteCategory->id,
-                        'name' => $question->wasteCategory->name,
-                        'slug' => $question->wasteCategory->slug,
-                        'bin_color' => $question->wasteCategory->bin_color,
-                        'icon' => $question->wasteCategory->icon,
-                    ],
+                    'categories' => WasteCategory::where('is_active', true)
+                        ->get(['id', 'name', 'slug', 'bin_color', 'icon']),
                 ];
-            });
-
-        return response()->json([
-            'message' => 'Game questions retrieved successfully.',
-            'data' => $questions,
-        ]);
-    }
-    
-public function start(Request $request): JsonResponse
-{
-    $user = $request->user();
-
-    $session = GameSession::create([
-        'household_id' => $user->id,
-        'total_questions' => GameQuestion::where('is_active', true)->count(),
-        'correct_answers' => 0,
-        'total_points' => 0,
-        'status' => 'in_progress',
-        'started_at' => now(),
-    ]);
-
-    return response()->json([
-        'message' => 'Game session started successfully.',
-        'data' => $session,
+            }),
+        ],
     ], 201);
 }
+
 
 public function submitAnswer(Request $request): JsonResponse
 {
@@ -76,11 +133,28 @@ public function submitAnswer(Request $request): JsonResponse
         ->where('status', 'in_progress')
         ->firstOrFail();
 
-    $question = GameQuestion::where('id', $validated['game_question_id'])
+    $sessionQuestion = GameSessionQuestion::where(
+        'game_session_id',
+        $session->id
+    )
+        ->where('game_question_id', $validated['game_question_id'])
+        ->firstOrFail();
+
+    $question = GameQuestion::where('id', $sessionQuestion->game_question_id)
         ->where('is_active', true)
         ->firstOrFail();
 
-    $correct = $question->waste_category_id
+    $alreadyAnswered = GameAnswer::where('game_session_id', $session->id)
+        ->where('game_question_id', $question->id)
+        ->exists();
+
+    if ($alreadyAnswered) {
+        return response()->json([
+            'message' => 'This question has already been answered.',
+        ], 409);
+    }
+
+    $correct = (int) $question->waste_category_id
         === (int) $validated['selected_category_id'];
 
     $points = $correct ? $question->points : 0;
@@ -101,12 +175,8 @@ public function submitAnswer(Request $request): JsonResponse
             'answered_at' => now(),
         ]);
 
-        $session->increment('total_questions');
-        
-        if ($correct) {
-            $session->increment('correct_answers');
-            $session->increment('total_points', $points);
-        }
+        $session->increment('correct_answers', $correct ? 1 : 0);
+        $session->increment('total_points', $points);
 
         return $answer;
     });
