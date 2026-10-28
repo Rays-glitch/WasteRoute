@@ -103,6 +103,7 @@ Route::middleware('role:household')->group(function () {
     Route::get('/active-mrfs', [MRFController::class, 'active']);
 });
 Route::get('/game/questions', [GameController::class, 'questions']);
+Route::post('/game/start', [GameController::class, 'start']);
 
 });
 
