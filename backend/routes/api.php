@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\HouseholdController;
 use App\Http\Controllers\Api\CollectionScheduleController;
 use App\Http\Controllers\Api\WasteReportController;
 use App\Http\Controllers\Api\MRFController;
+use App\Http\Controllers\Api\GameController;
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
@@ -88,7 +89,7 @@ Route::middleware('role:menro')->group(function () {
 });
 // MRF Mapping Routes
 
-// MENRO: Manage MRF locations
+
 Route::middleware('role:menro')->group(function () {
     Route::get('/mrfs', [MRFController::class, 'index']);
     Route::post('/mrfs', [MRFController::class, 'store']);
@@ -97,10 +98,11 @@ Route::middleware('role:menro')->group(function () {
     Route::delete('/mrfs/{mrf}', [MRFController::class, 'destroy']);
 });
 
-// Household: View active MRF locations
+
 Route::middleware('role:household')->group(function () {
     Route::get('/active-mrfs', [MRFController::class, 'active']);
 });
+Route::get('/game/questions', [GameController::class, 'questions']);
 
 });
 
