@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\GameQuestion;
 use Illuminate\Http\JsonResponse;
+use App\Models\GameSession;
+use Illuminate\Http\Request;
 
 class GameController extends Controller
 {
@@ -37,4 +39,24 @@ class GameController extends Controller
             'data' => $questions,
         ]);
     }
+    
+public function start(Request $request): JsonResponse
+{
+    $user = $request->user();
+
+    $session = GameSession::create([
+        'household_id' => $user->id,
+        'total_questions' => GameQuestion::where('is_active', true)->count(),
+        'correct_answers' => 0,
+        'total_points' => 0,
+        'status' => 'in_progress',
+        'started_at' => now(),
+    ]);
+
+    return response()->json([
+        'message' => 'Game session started successfully.',
+        'data' => $session,
+    ], 201);
+}
+
 }
