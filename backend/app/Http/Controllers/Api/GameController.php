@@ -7,6 +7,8 @@ use App\Models\GameQuestion;
 use Illuminate\Http\JsonResponse;
 use App\Models\GameSession;
 use Illuminate\Http\Request;
+use App\Models\GameAnswer;
+use Illuminate\Support\Facades\DB;
 
 class GameController extends Controller
 {
@@ -58,5 +60,67 @@ public function start(Request $request): JsonResponse
         'data' => $session,
     ], 201);
 }
+
+public function submitAnswer(Request $request): JsonResponse
+{
+    $validated = $request->validate([
+        'game_session_id' => 'required|integer|exists:game_sessions,id',
+        'game_question_id' => 'required|integer|exists:game_questions,id',
+        'selected_category_id' => 'required|integer|exists:waste_categories,id',
+    ]);
+
+    $user = $request->user();
+
+    $session = GameSession::where('id', $validated['game_session_id'])
+        ->where('household_id', $user->id)
+        ->where('status', 'in_progress')
+        ->firstOrFail();
+
+    $question = GameQuestion::where('id', $validated['game_question_id'])
+        ->where('is_active', true)
+        ->firstOrFail();
+
+    $correct = $question->waste_category_id
+        === (int) $validated['selected_category_id'];
+
+    $points = $correct ? $question->points : 0;
+
+    $answer = DB::transaction(function () use (
+        $session,
+        $question,
+        $validated,
+        $correct,
+        $points
+    ) {
+        $answer = GameAnswer::create([
+            'game_session_id' => $session->id,
+            'game_question_id' => $question->id,
+            'selected_category_id' => $validated['selected_category_id'],
+            'is_correct' => $correct,
+            'points_earned' => $points,
+            'answered_at' => now(),
+        ]);
+
+        $session->increment('total_questions');
+        
+        if ($correct) {
+            $session->increment('correct_answers');
+            $session->increment('total_points', $points);
+        }
+
+        return $answer;
+    });
+
+    return response()->json([
+        'message' => 'Answer submitted successfully.',
+        'data' => [
+            'is_correct' => $answer->is_correct,
+            'points_earned' => $answer->points_earned,
+            'explanation' => $question->explanation,
+            'total_points' => $session->fresh()->total_points,
+        ],
+    ]);
+}
+
 
 }
