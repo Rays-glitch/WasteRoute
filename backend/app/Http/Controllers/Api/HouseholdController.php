@@ -4,23 +4,24 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use App\Http\Resources\HouseholdResource;
 
 class HouseholdController extends Controller
 {
     public function show(Request $request)
-    {
-        $household = $request->user()->household;
+{
+    $household = $request->user()->household;
 
-        if (!$household) {
-            return response()->json([
-                'message' => 'Household profile not found.',
-            ], 404);
-        }
-
+    if (!$household) {
         return response()->json([
-            'household' => $household,
-        ]);
+            'message' => 'Household profile not found.',
+        ], 404);
     }
+
+    return response()->json([
+        'household' => new HouseholdResource($household),
+    ]);
+}
 
     public function update(Request $request)
     {
