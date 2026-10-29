@@ -170,12 +170,20 @@ Route::prefix('v1')->group(function () {
                 'submitAnswer'
             ]);
 
-            Route::get(
+            Route::post('/game/finish', [
+    GameController::class,
+    'finish'
+]);
+
+
+        });
+
+        Route::get(
     '/households/{household}/waste-reports',
     [WasteReportController::class, 'householdReports']
 );
 
-        });
+
 
     });
 

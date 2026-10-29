@@ -191,6 +191,47 @@ public function submitAnswer(Request $request): JsonResponse
         ],
     ]);
 }
+public function finish(Request $request): JsonResponse
+{
+    $validated = $request->validate([
+        'game_session_id' => 'required|integer|exists:game_sessions,id',
+    ]);
 
+    $user = $request->user();
+
+    $session = GameSession::where('id', $validated['game_session_id'])
+        ->where('household_id', $user->id)
+        ->where('status', 'in_progress')
+        ->firstOrFail();
+
+    $answers = GameAnswer::where('game_session_id', $session->id)
+        ->get();
+
+    $totalAnswered = $answers->count();
+    $correctAnswers = $answers->where('is_correct', true)->count();
+    $totalPoints = $answers->sum('points_earned');
+
+    $session->update([
+        'correct_answers' => $correctAnswers,
+        'total_points' => $totalPoints,
+        'status' => 'completed',
+        'completed_at' => now(),
+    ]);
+
+    return response()->json([
+        'message' => 'Game completed successfully.',
+        'data' => [
+            'game_session_id' => $session->id,
+            'total_questions' => $session->total_questions,
+            'total_answered' => $totalAnswered,
+            'correct_answers' => $correctAnswers,
+            'incorrect_answers' => $totalAnswered - $correctAnswers,
+            'total_points' => $totalPoints,
+            'status' => $session->status,
+            'started_at' => $session->started_at,
+            'completed_at' => $session->completed_at,
+        ],
+    ]);
+}
 
 }
