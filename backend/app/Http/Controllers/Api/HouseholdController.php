@@ -14,8 +14,12 @@ class HouseholdController extends Controller
 
     if (!$household) {
         return response()->json([
-            'message' => 'Household profile not found.',
+            'message' => 'Household not found.',
         ], 404);
+    }
+
+    if ($request->boolean('include_waste_reports')) {
+        $household->load('wasteReports');
     }
 
     return response()->json([
