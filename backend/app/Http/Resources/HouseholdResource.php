@@ -18,6 +18,13 @@ class HouseholdResource extends JsonResource
                 $request->boolean('include_household_size'),
                 $this->household_size
             ),
+
+            'waste_reports' => $this->when(
+                $request->boolean('include_waste_reports'),
+                WasteReportResource::collection(
+                    $this->whenLoaded('wasteReports')
+                )
+            ),
         ];
     }
 }
