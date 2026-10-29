@@ -6,14 +6,16 @@ use App\Http\Controllers\Controller;
 use App\Models\WasteReport;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use App\Http\Resources\WasteReportResource;
 
 class WasteReportController extends Controller
 {
     // MENRO: maview ang report ng mga pipolism
     public function index(Request $request)
 {
-    $query = WasteReport::with('household.user');
+    $query = WasteReport::query();
 
+    // Existing filters
     if ($request->filled('status')) {
         $query->where('status', $request->status);
     }
@@ -22,9 +24,34 @@ class WasteReportController extends Controller
         $query->where('waste_type', $request->waste_type);
     }
 
-    $reports = $query->latest()->get();
+    // Sorting
+    $allowedSortColumns = [
+        'created_at',
+        'updated_at',
+        'status',
+        'waste_type',
+    ];
 
-    return response()->json($reports);
+    $sortBy = $request->query('sort_by', 'created_at');
+    $sortOrder = strtolower(
+        $request->query('sort_order', 'desc')
+    );
+
+    // Validate sorting column
+    if (! in_array($sortBy, $allowedSortColumns, true)) {
+        $sortBy = 'created_at';
+    }
+
+    // Validate sorting direction
+    if (! in_array($sortOrder, ['asc', 'desc'], true)) {
+        $sortOrder = 'desc';
+    }
+
+    $query->orderBy($sortBy, $sortOrder);
+
+    return WasteReportResource::collection(
+        $query->get()
+    );
 }
     // Household: Submit ang report ng pipol
     public function store(Request $request)

@@ -174,17 +174,11 @@ Route::prefix('v1')->group(function () {
     GameController::class,
     'finish'
 ]);
-
-
-        });
-
-        Route::get(
+Route::get(
     '/households/{household}/waste-reports',
     [WasteReportController::class, 'householdReports']
 );
-
-
-
+        });
     });
 
 });
