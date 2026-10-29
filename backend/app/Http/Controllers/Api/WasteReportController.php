@@ -93,4 +93,27 @@ class WasteReportController extends Controller
             'data' => $wasteReport,
         ]);
     }
+
+    // View waste reports of a specific household
+public function householdReports(Request $request, $householdId)
+{
+    $query = WasteReport::with('household.user')
+        ->where('household_id', $householdId);
+
+    // Filter by status
+    if ($request->filled('status')) {
+        $query->where('status', $request->status);
+    }
+
+    // Filter by waste type
+    if ($request->filled('waste_type')) {
+        $query->where('waste_type', $request->waste_type);
+    }
+
+    $reports = $query->latest()->get();
+
+    return response()->json($reports);
+}
+
+    
 }
