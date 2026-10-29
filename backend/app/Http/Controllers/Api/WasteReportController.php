@@ -10,15 +10,22 @@ use Illuminate\Validation\Rule;
 class WasteReportController extends Controller
 {
     // MENRO: maview ang report ng mga pipolism
-    public function index()
-    {
-        $reports = WasteReport::with('household.user')
-            ->latest()
-            ->get();
+    public function index(Request $request)
+{
+    $query = WasteReport::with('household.user');
 
-        return response()->json($reports);
+    if ($request->filled('status')) {
+        $query->where('status', $request->status);
     }
 
+    if ($request->filled('waste_type')) {
+        $query->where('waste_type', $request->waste_type);
+    }
+
+    $reports = $query->latest()->get();
+
+    return response()->json($reports);
+}
     // Household: Submit ang report ng pipol
     public function store(Request $request)
     {
