@@ -170,6 +170,11 @@ Route::prefix('v1')->group(function () {
                 'submitAnswer'
             ]);
 
+            Route::get(
+    '/households/{household}/waste-reports',
+    [WasteReportController::class, 'householdReports']
+);
+
         });
 
     });
