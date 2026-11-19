@@ -16,6 +16,15 @@ class WasteReportResource extends JsonResource
             'description' => $this->description,
             'status' => $this->status,
             'menro_remarks' => $this->menro_remarks,
+            'household_name' => $this->whenLoaded(
+                'household',
+                fn () => $this->household?->user?->name
+            ),
+            'barangay' => $this->whenLoaded(
+                'household',
+                fn () => $this->household?->barangay
+            ),
+            'created_at' => $this->created_at,
         ];
     }
 }
