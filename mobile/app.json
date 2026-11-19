@@ -1,0 +1,35 @@
+{
+  "expo": {
+    "name": "WasteRoute",
+    "slug": "wasteroute",
+    "scheme": "wasteroute",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "WasteRoute uses your location to share live collection progress with households."
+        }
+      ]
+    ],
+    "ios": {
+      "bundleIdentifier": "ph.gov.roxas.wasteroute",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "ph.gov.roxas.wasteroute",
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}

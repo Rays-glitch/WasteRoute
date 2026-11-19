@@ -62,4 +62,9 @@ class User extends Authenticatable implements JWTSubject
     );
     }
 
+    public function collectorLocation(): HasOne
+    {
+        return $this->hasOne(CollectorLocation::class, 'collector_id');
+    }
+
 }

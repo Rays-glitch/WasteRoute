@@ -11,6 +11,7 @@ class GameAnswer extends Model
         'game_session_id',
         'game_question_id',
         'selected_category_id',
+        'selected_bin',
         'is_correct',
         'points_earned',
         'answered_at',

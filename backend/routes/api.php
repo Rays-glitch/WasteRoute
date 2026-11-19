@@ -43,6 +43,11 @@ Route::prefix('v1')->group(function () {
                 'update'
             ]);
 
+            Route::get('/household/collection-schedules', [
+                CollectionScheduleController::class,
+                'householdIndex'
+            ]);
+
             // Waste Reports
             Route::post('/waste-reports', [
                 WasteReportController::class,
@@ -65,6 +70,11 @@ Route::prefix('v1')->group(function () {
         
 
         Route::middleware('role:menro')->group(function () {
+
+            Route::get('/menro/collectors', [
+                CollectionScheduleController::class,
+                'collectors'
+            ]);
 
             Route::get('/menro/test', function () {
                 return response()->json([
@@ -152,8 +162,22 @@ Route::prefix('v1')->group(function () {
                 'assigned'
             ]);
 
-        });
+            Route::post('/collector/collection-schedules/{collectionSchedule}/complete', [
+                CollectionScheduleController::class,
+                'completeAssigned'
+            ]);
 
+            Route::post('/collector/collection-schedules/{collectionSchedule}/location', [
+                CollectionScheduleController::class,
+                'reportLocation'
+            ]);
+
+            Route::post('/collector/collection-schedules/{collectionSchedule}/location/stop', [
+                CollectionScheduleController::class,
+                'stopLocation'
+            ]);
+
+        });
 
         Route::middleware('role:household')->group(function () {
 

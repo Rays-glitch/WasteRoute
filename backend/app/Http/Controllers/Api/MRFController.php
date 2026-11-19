@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\MRF;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class MRFController extends Controller
 {
@@ -38,7 +39,7 @@ class MRFController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'barangay' => 'required|string|max:255',
+            'barangay' => ['required', 'string', 'max:100', Rule::in(config('roxas.barangays'))],
             'address' => 'required|string',
             'latitude' => 'required|numeric|between:-90,90',
             'longitude' => 'required|numeric|between:-180,180',
@@ -71,7 +72,7 @@ class MRFController extends Controller
     {
         $validated = $request->validate([
             'name' => 'sometimes|required|string|max:255',
-            'barangay' => 'sometimes|required|string|max:255',
+            'barangay' => ['sometimes', 'required', 'string', 'max:100', Rule::in(config('roxas.barangays'))],
             'address' => 'sometimes|required|string',
             'latitude' => 'sometimes|required|numeric|between:-90,90',
             'longitude' => 'sometimes|required|numeric|between:-180,180',

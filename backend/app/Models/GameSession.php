@@ -10,6 +10,7 @@ class GameSession extends Model
 {
     protected $fillable = [
         'household_id',
+        'game_mode',
         'total_questions',
         'correct_answers',
         'total_points',
@@ -30,9 +31,9 @@ class GameSession extends Model
     }
 
     public function household(): BelongsTo
-    {
-        return $this->belongsTo(User::class, 'household_id');
-    }
+{
+    return $this->belongsTo(User::class, 'household_id');
+}
 
     public function sessionQuestions(): HasMany
 {

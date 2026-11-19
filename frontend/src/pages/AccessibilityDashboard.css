@@ -1,0 +1,26 @@
+.wr-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+@media (max-width: 760px) {
+  .wr-topbar-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .wr-topbar-actions .wr-accessibility-trigger span {
+    display: none;
+  }
+}
+
+html[data-high-contrast="true"] .wr-dashboard {
+  --wr-muted: #c5d8ca;
+  --wr-line: rgba(235, 255, 241, .35);
+}
+
+html[data-high-contrast="true"] .wr-dashboard :is(button, input, select, textarea, a):focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}

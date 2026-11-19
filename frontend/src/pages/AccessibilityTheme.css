@@ -1,0 +1,168 @@
+html[data-theme="white"] .wr-dashboard {
+  --wr-bg: #f3f7f4;
+  --wr-panel: #ffffff;
+  --wr-panel-2: #edf4ef;
+  --wr-line: #d7e4da;
+  --wr-white: #183b2a;
+  --wr-muted: #607568;
+  --wr-green: #287c42;
+  --wr-green-2: #22874b;
+  background: var(--wr-bg);
+  color: var(--wr-white);
+}
+
+html[data-theme="white"] .wr-dashboard .wr-sidebar {
+  background: #ffffff;
+}
+
+html[data-theme="white"] .wr-dashboard .wr-side-tip,
+html[data-theme="white"] .wr-dashboard .wr-level-panel,
+html[data-theme="white"] .wr-dashboard .wr-panel,
+html[data-theme="white"] .wr-dashboard .wr-collection-panel,
+html[data-theme="white"] .wr-dashboard .wr-game-panel,
+html[data-theme="white"] .wr-dashboard .wr-mode-card,
+html[data-theme="white"] .wr-dashboard .wr-category-option,
+html[data-theme="white"] .wr-dashboard .wr-admin-form-panel,
+html[data-theme="white"] .wr-dashboard .wr-admin-stat,
+html[data-theme="white"] .wr-dashboard .wr-collector-stop,
+html[data-theme="white"] .wr-dashboard .wr-location-consent,
+html[data-theme="white"] .wr-dashboard .wr-empty-state,
+html[data-theme="white"] .wr-dashboard .wr-result-stats > div {
+  border-color: var(--wr-line);
+  background: #ffffff;
+  color: var(--wr-white);
+  box-shadow: 0 5px 20px #173c2410;
+}
+
+html[data-theme="white"] .wr-dashboard .wr-hero,
+html[data-theme="white"] .wr-dashboard .wr-role-hero,
+html[data-theme="white"] .wr-dashboard .wr-admin-hero {
+  border-color: #c9dfce;
+  background:
+    radial-gradient(ellipse at 78% 35%, #cbe8d2 0%, transparent 42%),
+    linear-gradient(115deg, #f1f8f2, #e5f2e8 60%, #f7fbf8);
+  box-shadow: 0 8px 26px #173c2410;
+}
+
+html[data-theme="white"] .wr-dashboard .wr-hero-copy > p,
+html[data-theme="white"] .wr-dashboard .wr-role-hero p,
+html[data-theme="white"] .wr-dashboard .wr-schedule-details > p,
+html[data-theme="white"] .wr-dashboard .wr-game-intro p,
+html[data-theme="white"] .wr-dashboard .wr-question-copy > p,
+html[data-theme="white"] .wr-dashboard .wr-record-actions + p {
+  color: #53695a;
+}
+
+html[data-theme="white"] .wr-dashboard .wr-eyebrow,
+html[data-theme="white"] .wr-dashboard .wr-kicker,
+html[data-theme="white"] .wr-dashboard .wr-side-caption,
+html[data-theme="white"] .wr-dashboard .wr-admin-stat > small,
+html[data-theme="white"] .wr-dashboard .wr-admin-stats > .wr-panel > small,
+html[data-theme="white"] .wr-dashboard .wr-mode-copy > small,
+html[data-theme="white"] .wr-dashboard .wr-category-label small,
+html[data-theme="white"] .wr-dashboard .wr-game-actions > span,
+html[data-theme="white"] .wr-dashboard .wr-game-progress-head,
+html[data-theme="white"] .wr-dashboard .wr-result-stats span {
+  color: #526a59;
+}
+
+html[data-theme="white"] .wr-dashboard .wr-nav-link {
+  color: #526a59 !important;
+}
+
+html[data-theme="white"] .wr-dashboard .wr-nav-link:hover,
+html[data-theme="white"] .wr-dashboard .wr-nav-link.is-active {
+  color: #205b32 !important;
+  background: #e8f4eb;
+}
+
+html[data-theme="white"] .wr-dashboard .wr-account small,
+html[data-theme="white"] .wr-dashboard .wr-account b,
+html[data-theme="white"] .wr-dashboard .wr-topbar p,
+html[data-theme="white"] .wr-dashboard .wr-footer,
+html[data-theme="white"] .wr-dashboard .wr-section-title p,
+html[data-theme="white"] .wr-dashboard .wr-collection-next > p,
+html[data-theme="white"] .wr-dashboard .wr-admin-record p,
+html[data-theme="white"] .wr-dashboard .wr-location-consent p {
+  color: #53695a;
+}
+
+html[data-theme="white"] .wr-dashboard .wr-game-style-card {
+  border-color: var(--wr-line);
+  background: #f7faf7;
+  color: #183b2a;
+}
+
+html[data-theme="white"] .wr-dashboard .wr-game-style-card.is-selected {
+  border-color: #78ae83;
+  background: #eaf5ec;
+}
+
+html[data-theme="white"] .wr-dashboard .wr-catcher-game,
+html[data-theme="white"] .wr-dashboard .wr-catcher-arena {
+  border-color: var(--wr-line);
+  background-color: #eaf3ec;
+}
+
+html[data-theme="white"] .wr-dashboard .wr-catcher-arena {
+  background:
+    linear-gradient(180deg, #f4faf5 0%, #e8f3ea 70%, #dcecdf 100%);
+}
+
+html[data-theme="white"] .wr-dashboard .wr-catcher-prompt small,
+html[data-theme="white"] .wr-dashboard .wr-catcher-bin b,
+html[data-theme="white"] .wr-dashboard .wr-falling-waste b {
+  color: #284532;
+}
+
+html[data-theme="white"] .wr-dashboard .wr-falling-waste b {
+  border-color: #c4d9c8;
+  background: #ffffffed;
+}
+
+html[data-theme="white"] .wr-dashboard .wr-catcher-bin {
+  background: #ffffff;
+  color: #183b2a;
+}
+
+html[data-theme="white"] .wr-dashboard .wr-catcher-bin:hover:not(:disabled),
+html[data-theme="white"] .wr-dashboard .wr-catcher-bin:focus-visible {
+  background: #eef6ef;
+}
+
+html[data-theme="white"] .wr-dashboard .wr-xp-track,
+html[data-theme="white"] .wr-dashboard .wr-game-progress {
+  background-color: #dce8df;
+}
+
+html[data-theme="white"] .wr-dashboard :is(input:not([type="checkbox"]):not([type="range"]), select, textarea) {
+  border-color: #c8d8cc;
+  background-color: #ffffff;
+  color: #183b2a;
+}
+
+html[data-theme="white"] .wr-dashboard .wr-alert {
+  background: #fff3f1;
+}
+
+html[data-theme="white"] .wr-dashboard .wr-success {
+  background: #edf8ef;
+}
+
+html[data-theme="white"] .wr-dashboard .wr-accessibility-trigger,
+html[data-theme="white"] .wr-dashboard .wr-accessibility-panel {
+  border-color: #d7e4da;
+  background: #ffffff;
+  color: #183b2a;
+}
+
+html[data-theme="white"] .wr-dashboard .wr-accessibility-heading small,
+html[data-theme="white"] .wr-dashboard .wr-accessibility-toggle small {
+  color: #607568;
+}
+
+html[data-theme="white"] .wr-dashboard .wr-font-size-control button {
+  border-color: #c8d8cc;
+  background: #f4f8f5;
+  color: #183b2a;
+}
