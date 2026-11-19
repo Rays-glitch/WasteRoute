@@ -15,7 +15,19 @@ class Household extends Model
         'household_size',
         'latitude',
         'longitude',
+        'xp',
+        'eco_points',
+        'level',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'xp' => 'integer',
+            'eco_points' => 'integer',
+            'level' => 'integer',
+        ];
+    }
 
     public function user(): BelongsTo
     {

@@ -10,6 +10,7 @@ class GameSession extends Model
 {
     protected $fillable = [
         'household_id',
+        'game_mode',
         'total_questions',
         'correct_answers',
         'total_points',

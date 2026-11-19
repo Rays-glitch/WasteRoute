@@ -13,6 +13,9 @@ class HouseholdResource extends JsonResource
             'id' => $this->id,
             'address' => $this->address,
             'barangay' => $this->barangay,
+            'xp' => $this->xp,
+            'eco_points' => $this->eco_points,
+            'level' => $this->level,
 
             'household_size' => $this->when(
                 $request->boolean('include_household_size'),

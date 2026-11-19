@@ -39,6 +39,11 @@ Route::prefix('v1')->group(function () {
                 'show'
             ])->middleware('ability:household:read');
 
+            Route::get('/household/collection-schedules', [
+                CollectionScheduleController::class,
+                'householdIndex'
+            ])->middleware('ability:collection-schedules:read-local');
+
             Route::put('/household', [
                 HouseholdController::class,
                 'replace'
@@ -77,6 +82,11 @@ Route::prefix('v1')->group(function () {
                     'message' => 'MENRO access granted.',
                 ]);
             })->middleware('ability:menro:dashboard:read');
+
+            Route::get('/menro/collectors', [
+                CollectionScheduleController::class,
+                'collectors'
+            ])->middleware('ability:collectors:read');
 
             // Collection Schedules
             Route::get('/collection-schedules', [
@@ -167,6 +177,21 @@ Route::prefix('v1')->group(function () {
                 CollectionScheduleController::class,
                 'assigned'
             ])->middleware('ability:collection-schedules:read-assigned');
+
+            Route::post('/collector/collection-schedules/{collectionSchedule}/location', [
+                CollectionScheduleController::class,
+                'reportLocation'
+            ])->middleware('ability:collection-schedules:share-location');
+
+            Route::post('/collector/collection-schedules/{collectionSchedule}/location/stop', [
+                CollectionScheduleController::class,
+                'stopLocation'
+            ])->middleware('ability:collection-schedules:share-location');
+
+            Route::post('/collector/collection-schedules/{collectionSchedule}/complete', [
+                CollectionScheduleController::class,
+                'completeAssigned'
+            ])->middleware('ability:collection-schedules:complete-assigned');
 
         });
 

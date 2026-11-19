@@ -85,9 +85,12 @@ class JwtAbilityTest extends TestCase
         $collectorAbilities = $this->tokenAbilities($this->loginToken($collector));
 
         $this->assertContains('collection-schedules:create', $menroAbilities);
+        $this->assertContains('collectors:read', $menroAbilities);
         $this->assertContains('waste-reports:review', $menroAbilities);
         $this->assertNotContains('game:play', $menroAbilities);
         $this->assertContains('collection-schedules:read-assigned', $collectorAbilities);
+        $this->assertContains('collection-schedules:share-location', $collectorAbilities);
+        $this->assertContains('collection-schedules:complete-assigned', $collectorAbilities);
         $this->assertNotContains('collection-schedules:delete', $collectorAbilities);
     }
 
