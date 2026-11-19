@@ -29,8 +29,9 @@ class ResourcePatchTest extends TestCase
             'barangay' => config('roxas.barangays')[0],
             'household_size' => 2,
         ]);
+        $token = $this->loginToken($user);
 
-        $this->actingAs($user, 'api')
+        $this->withToken($token)
             ->patchJson('/api/v1/household', [
                 'address' => 'New address',
             ])
@@ -60,8 +61,9 @@ class ResourcePatchTest extends TestCase
             'status' => 'scheduled',
             'created_by' => $menro->id,
         ]);
+        $token = $this->loginToken($menro);
 
-        $this->actingAs($menro, 'api')
+        $this->withToken($token)
             ->patchJson("/api/v1/collection-schedules/{$schedule->id}", [
                 'title' => 'New title',
             ])
@@ -92,8 +94,9 @@ class ResourcePatchTest extends TestCase
             'status' => 'active',
             'created_by' => $menro->id,
         ]);
+        $token = $this->loginToken($menro);
 
-        $this->actingAs($menro, 'api')
+        $this->withToken($token)
             ->patchJson("/api/v1/mrfs/{$mrf->id}", [
                 'description' => 'New description',
             ])
@@ -108,5 +111,13 @@ class ResourcePatchTest extends TestCase
             'description' => 'New description',
             'status' => 'active',
         ]);
+    }
+
+    private function loginToken(User $user): string
+    {
+        return $this->postJson('/api/v1/login', [
+            'email' => $user->email,
+            'password' => 'password',
+        ])->assertOk()->json('token');
     }
 }

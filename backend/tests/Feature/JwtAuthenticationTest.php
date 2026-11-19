@@ -117,7 +117,7 @@ class JwtAuthenticationTest extends TestCase
         $this->withToken($token)
             ->getJson('/api/v1/household')
             ->assertOk()
-            ->assertJsonPath('data.household.barangay', $barangay);
+            ->assertJsonPath('household.barangay', $barangay);
 
         $this->withToken($token)
             ->getJson('/api/v1/collector/collection-schedules')

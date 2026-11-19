@@ -39,7 +39,14 @@ class User extends Authenticatable implements JWTSubject
 
     public function getJWTCustomClaims(): array
     {
-        return [];
+        return [
+            'abilities' => $this->tokenAbilities(),
+        ];
+    }
+
+    public function tokenAbilities(): array
+    {
+        return config('api_abilities.roles.'.$this->role, []);
     }
 
     public function household(): HasOne

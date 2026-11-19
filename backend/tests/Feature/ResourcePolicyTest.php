@@ -42,11 +42,11 @@ class ResourcePolicyTest extends TestCase
         $this->assertTrue((new HouseholdPolicy())->viewHouseholdReports($owner, $ownerHousehold));
         $this->assertTrue(Gate::forUser($owner)->allows('viewHouseholdReports', $ownerHousehold));
 
-        $this->actingAs($otherHousehold, 'api')
+        $this->withToken($this->loginToken($otherHousehold))
             ->getJson("/api/v1/households/{$ownerHousehold->id}/waste-reports")
             ->assertForbidden();
 
-        $this->actingAs($owner, 'api')
+        $this->withToken($this->loginToken($owner))
             ->getJson("/api/v1/households/{$ownerHousehold->id}/waste-reports")
             ->assertOk();
     }
@@ -85,5 +85,13 @@ class ResourcePolicyTest extends TestCase
         $this->assertTrue(Gate::forUser($collector)->allows('view', $schedule));
         $this->assertFalse(Gate::forUser($otherCollector)->allows('view', $schedule));
         $this->assertFalse(Gate::forUser($collector)->allows('update', $mrf));
+    }
+
+    private function loginToken(User $user): string
+    {
+        return $this->postJson('/api/v1/login', [
+            'email' => $user->email,
+            'password' => 'password',
+        ])->assertOk()->json('token');
     }
 }

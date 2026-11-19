@@ -77,6 +77,7 @@ class AuthController extends Controller
             'token' => $token,
             'token_type' => 'bearer',
             'expires_in' => (int) config('jwt.ttl') * 60,
+            'abilities' => $user->tokenAbilities(),
             'user' => [
                 'id' => $user->id,
                 'name' => $user->name,

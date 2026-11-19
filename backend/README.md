@@ -21,6 +21,10 @@ Laravel is a web application framework with expressive, elegant syntax. We belie
 
 Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
+## API Authentication and Authorization
+
+The API uses JWT bearer tokens. Login responses include the token and its role-based abilities. The role-to-ability mapping is defined in `config/api_abilities.php`; routes enforce abilities, while resource policies in `app/Policies` check access to application data. Request a new token after a user's role or ability configuration changes.
+
 ## Learning Laravel
 
 Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
