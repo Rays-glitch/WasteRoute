@@ -12,14 +12,16 @@ use App\Http\Controllers\Api\GameController;
 
 Route::prefix('v1')->group(function () {
 
-    
+    Route::get('/locations/barangays', function () {
+        return response()->json(['data' => config('roxas.barangays')]);
+    });
 
     Route::post('/register', [AuthController::class, 'register']);
     Route::post('/login', [AuthController::class, 'login']);
 
     
 
-    Route::middleware('auth:sanctum')->group(function () {
+    Route::middleware('auth:api')->group(function () {
 
         Route::get('/user', function (Request $request) {
             return $request->user();

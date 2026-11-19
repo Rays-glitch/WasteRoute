@@ -1,0 +1,27 @@
+<?php
+
+return [
+    // PSGC municipality code 175212000, Oriental Mindoro.
+    'barangays' => [
+        'Bagumbayan (Pob.)',
+        'Cantil',
+        'Dangay',
+        'Happy Valley',
+        'Libertad',
+        'Libtong',
+        'Little Tanauan',
+        'Mabuhay',
+        'Maraska',
+        'Odiong',
+        'Paclasan (Pob.)',
+        'San Aquilino',
+        'San Isidro',
+        'San Jose',
+        'San Mariano',
+        'San Miguel',
+        'San Rafael',
+        'San Vicente',
+        'Uyao',
+        'Victoria',
+    ],
+];
