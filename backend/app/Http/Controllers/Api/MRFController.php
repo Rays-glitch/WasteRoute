@@ -11,6 +11,8 @@ class MRFController extends Controller
     // MENRO: View all MRF locations
     public function index()
     {
+        $this->authorize('viewAny', MRF::class);
+
         $mrfs = MRF::with('creator:id,name')
             ->latest()
             ->get();
@@ -24,6 +26,8 @@ class MRFController extends Controller
     // Household: View active MRF locations
     public function active()
     {
+        $this->authorize('viewActive', MRF::class);
+
         $mrfs = MRF::where('status', 'active')
             ->get();
 
@@ -36,6 +40,8 @@ class MRFController extends Controller
     // MENRO: Create MRF location
     public function store(Request $request)
     {
+        $this->authorize('create', MRF::class);
+
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'barangay' => 'required|string|max:255',
@@ -61,6 +67,8 @@ class MRFController extends Controller
     // MENRO: View one MRF location
     public function show(MRF $mrf)
     {
+        $this->authorize('view', $mrf);
+
         return response()->json([
             'data' => $mrf,
         ]);
@@ -69,6 +77,8 @@ class MRFController extends Controller
     // MENRO: Update MRF location
     public function update(Request $request, MRF $mrf)
     {
+        $this->authorize('update', $mrf);
+
         $validated = $request->validate([
             'name' => 'sometimes|required|string|max:255',
             'barangay' => 'sometimes|required|string|max:255',
@@ -92,6 +102,8 @@ class MRFController extends Controller
     // MENRO: Replace an MRF resource.
     public function replace(Request $request, MRF $mrf)
     {
+        $this->authorize('update', $mrf);
+
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'barangay' => ['required', 'string', 'max:255'],
@@ -115,6 +127,8 @@ class MRFController extends Controller
     // MENRO: Delete MRF location
     public function destroy(MRF $mrf)
     {
+        $this->authorize('delete', $mrf);
+
         $mrf->delete();
 
         return response()->json([

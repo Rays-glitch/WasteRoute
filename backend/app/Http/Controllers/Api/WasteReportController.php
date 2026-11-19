@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\Household;
 use App\Models\WasteReport;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -13,6 +14,8 @@ class WasteReportController extends Controller
     // MENRO: maview ang report ng mga pipolism
     public function index(Request $request)
 {
+        $this->authorize('viewAny', WasteReport::class);
+
     $query = WasteReport::with('household.user');
 
     // Existing filters
@@ -56,6 +59,8 @@ class WasteReportController extends Controller
     // Household: Submit ang report ng pipol
     public function store(Request $request)
     {
+        $this->authorize('create', WasteReport::class);
+
         $validated = $request->validate([
             'waste_type' => [
                 'required',
@@ -89,6 +94,8 @@ class WasteReportController extends Controller
     // Household: View sariling report ng pipol
     public function myReports(Request $request)
     {
+        $this->authorize('viewOwn', WasteReport::class);
+
         $household = $request->user()->household;
 
         if (!$household) {
@@ -105,6 +112,8 @@ class WasteReportController extends Controller
     // MENRO: edi iview ni admin
     public function review(Request $request, WasteReport $wasteReport)
     {
+        $this->authorize('review', $wasteReport);
+
         $validated = $request->validate([
             'status' => [
                 'required',
@@ -122,10 +131,12 @@ class WasteReportController extends Controller
     }
 
     // View waste reports of a specific household
-public function householdReports(Request $request, $householdId)
+public function householdReports(Request $request, Household $household)
 {
+    $this->authorize('viewHouseholdReports', $household);
+
     $query = WasteReport::with('household.user')
-        ->where('household_id', $householdId);
+        ->where('household_id', $household->id);
 
     // Filter by status
     if ($request->filled('status')) {

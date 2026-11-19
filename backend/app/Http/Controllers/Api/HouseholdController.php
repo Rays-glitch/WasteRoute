@@ -18,6 +18,8 @@ class HouseholdController extends Controller
         ], 404);
     }
 
+    $this->authorize('view', $household);
+
     if ($request->boolean('include_waste_reports')) {
         $household->load('wasteReports');
     }
@@ -43,6 +45,8 @@ class HouseholdController extends Controller
             ], 404);
         }
 
+        $this->authorize('update', $household);
+
         $household->update($validated);
 
         return response()->json([
@@ -66,6 +70,8 @@ class HouseholdController extends Controller
                 'message' => 'Household profile not found.',
             ], 404);
         }
+
+        $this->authorize('update', $household);
 
         $household->update($validated);
 

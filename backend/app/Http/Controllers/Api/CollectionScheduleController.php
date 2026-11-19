@@ -12,6 +12,8 @@ class CollectionScheduleController extends Controller
     // MENRO: dito ko mababago ang mga schedule na ginawa ng MENRO at makikita rin dito ang mga schedule na naka-assign sa collector
     public function index()
     {
+        $this->authorize('viewAny', CollectionSchedule::class);
+
         $schedules = CollectionSchedule::with([
             'collector:id,name,email,role',
             'creator:id,name,email,role',
@@ -29,6 +31,8 @@ class CollectionScheduleController extends Controller
     // MENRO: View one schedule
     public function show(CollectionSchedule $collectionSchedule)
     {
+        $this->authorize('view', $collectionSchedule);
+
         $collectionSchedule->load([
             'collector:id,name,email,role',
             'creator:id,name,email,role',
@@ -43,6 +47,8 @@ class CollectionScheduleController extends Controller
     // MENRO: Create a schedule
     public function store(Request $request)
     {
+        $this->authorize('create', CollectionSchedule::class);
+
         $validated = $request->validate([
             'title' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
@@ -81,6 +87,8 @@ class CollectionScheduleController extends Controller
         Request $request,
         CollectionSchedule $collectionSchedule
     ) {
+        $this->authorize('update', $collectionSchedule);
+
         $validated = $request->validate([
             'title' => ['sometimes', 'required', 'string', 'max:255'],
             'description' => ['sometimes', 'nullable', 'string'],
@@ -118,6 +126,8 @@ class CollectionScheduleController extends Controller
 
     public function replace(Request $request, CollectionSchedule $collectionSchedule)
     {
+        $this->authorize('update', $collectionSchedule);
+
         $validated = $request->validate([
             'title' => ['required', 'string', 'max:255'],
             'description' => ['present', 'nullable', 'string'],
@@ -152,6 +162,8 @@ class CollectionScheduleController extends Controller
     // MENRO: Delete a schedule
     public function destroy(CollectionSchedule $collectionSchedule)
     {
+        $this->authorize('delete', $collectionSchedule);
+
         $collectionSchedule->delete();
 
         return response()->json([
@@ -162,6 +174,8 @@ class CollectionScheduleController extends Controller
     // Collector: View only assigned schedules
     public function assigned(Request $request)
     {
+        $this->authorize('viewAssigned', CollectionSchedule::class);
+
         $schedules = CollectionSchedule::with('creator:id,name,email,role')
             ->where('collector_id', $request->user()->id)
             ->orderBy('collection_date')
