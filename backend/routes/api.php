@@ -43,6 +43,11 @@ Route::prefix('v1')->group(function () {
                 'replace'
             ]);
 
+            Route::patch('/household', [
+                HouseholdController::class,
+                'update'
+            ]);
+
             // Waste Reports
             Route::post('/waste-reports', [
                 WasteReportController::class,
@@ -93,6 +98,11 @@ Route::prefix('v1')->group(function () {
                 'replace'
             ]);
 
+            Route::patch('/collection-schedules/{collectionSchedule}', [
+                CollectionScheduleController::class,
+                'update'
+            ]);
+
             Route::delete('/collection-schedules/{collectionSchedule}', [
                 CollectionScheduleController::class,
                 'destroy'
@@ -128,6 +138,11 @@ Route::prefix('v1')->group(function () {
             Route::put('/mrfs/{mrf}', [
                 MRFController::class,
                 'replace'
+            ]);
+
+            Route::patch('/mrfs/{mrf}', [
+                MRFController::class,
+                'update'
             ]);
 
             Route::delete('/mrfs/{mrf}', [
