@@ -116,6 +116,39 @@ class CollectionScheduleController extends Controller
         ]);
     }
 
+    public function replace(Request $request, CollectionSchedule $collectionSchedule)
+    {
+        $validated = $request->validate([
+            'title' => ['required', 'string', 'max:255'],
+            'description' => ['present', 'nullable', 'string'],
+            'barangay' => ['required', 'string', 'max:100'],
+            'address' => ['present', 'nullable', 'string', 'max:255'],
+            'collection_date' => ['required', 'date'],
+            'collection_time' => ['present', 'nullable', 'date_format:H:i'],
+            'collector_id' => [
+                'present',
+                'nullable',
+                Rule::exists('users', 'id')->where('role', 'collector'),
+            ],
+            'status' => [
+                'required',
+                Rule::in(['scheduled', 'completed', 'cancelled']),
+            ],
+        ]);
+
+        $collectionSchedule->update($validated);
+
+        $collectionSchedule->load([
+            'collector:id,name,email,role',
+            'creator:id,name,email,role',
+        ]);
+
+        return response()->json([
+            'message' => 'Schedule replaced successfully.',
+            'data' => $collectionSchedule,
+        ]);
+    }
+
     // MENRO: Delete a schedule
     public function destroy(CollectionSchedule $collectionSchedule)
     {

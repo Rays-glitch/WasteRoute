@@ -89,6 +89,29 @@ class MRFController extends Controller
         ]);
     }
 
+    // MENRO: Replace an MRF resource.
+    public function replace(Request $request, MRF $mrf)
+    {
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'barangay' => ['required', 'string', 'max:255'],
+            'address' => ['required', 'string'],
+            'latitude' => ['required', 'numeric', 'between:-90,90'],
+            'longitude' => ['required', 'numeric', 'between:-180,180'],
+            'contact_person' => ['present', 'nullable', 'string', 'max:255'],
+            'contact_number' => ['present', 'nullable', 'string', 'max:20'],
+            'description' => ['present', 'nullable', 'string'],
+            'status' => ['required', 'in:active,inactive'],
+        ]);
+
+        $mrf->update($validated);
+
+        return response()->json([
+            'message' => 'MRF location replaced successfully.',
+            'data' => $mrf->fresh(),
+        ]);
+    }
+
     // MENRO: Delete MRF location
     public function destroy(MRF $mrf)
     {

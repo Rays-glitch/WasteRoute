@@ -40,7 +40,7 @@ Route::prefix('v1')->group(function () {
 
             Route::put('/household', [
                 HouseholdController::class,
-                'update'
+                'replace'
             ]);
 
             // Waste Reports
@@ -90,7 +90,7 @@ Route::prefix('v1')->group(function () {
 
             Route::put('/collection-schedules/{collectionSchedule}', [
                 CollectionScheduleController::class,
-                'update'
+                'replace'
             ]);
 
             Route::delete('/collection-schedules/{collectionSchedule}', [
@@ -127,7 +127,7 @@ Route::prefix('v1')->group(function () {
 
             Route::put('/mrfs/{mrf}', [
                 MRFController::class,
-                'update'
+                'replace'
             ]);
 
             Route::delete('/mrfs/{mrf}', [

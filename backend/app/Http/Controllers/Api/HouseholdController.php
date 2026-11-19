@@ -27,6 +27,30 @@ class HouseholdController extends Controller
     ]);
 }
 
+    public function replace(Request $request)
+    {
+        $validated = $request->validate([
+            'address' => ['required', 'string', 'max:255'],
+            'barangay' => ['required', 'string', 'max:100'],
+            'household_size' => ['required', 'integer', 'min:1'],
+        ]);
+
+        $household = $request->user()->household;
+
+        if (!$household) {
+            return response()->json([
+                'message' => 'Household profile not found.',
+            ], 404);
+        }
+
+        $household->update($validated);
+
+        return response()->json([
+            'message' => 'Household profile replaced successfully.',
+            'household' => $household->fresh(),
+        ]);
+    }
+
     public function update(Request $request)
     {
         $validated = $request->validate([
