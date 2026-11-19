@@ -13,7 +13,7 @@ class WasteReportController extends Controller
     // MENRO: maview ang report ng mga pipolism
     public function index(Request $request)
 {
-    $query = WasteReport::query();
+    $query = WasteReport::with('household.user');
 
     // Existing filters
     if ($request->filled('status')) {
