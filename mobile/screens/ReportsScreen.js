@@ -192,9 +192,9 @@ export default function ReportsScreen({ request }) {
                   paddingHorizontal: 11,
                   paddingVertical: 8,
                   borderRadius: 18,
-                  backgroundColor: selected ? '#a8ff6012' : colors.raised,
+                  backgroundColor: selected ? '#63c9ff12' : colors.raised,
                   borderWidth: 1,
-                  borderColor: selected ? '#a8ff6040' : colors.border,
+                  borderColor: selected ? '#63c9ff40' : colors.border,
                 }}
               >
                 <Text style={{

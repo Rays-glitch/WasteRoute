@@ -12,6 +12,8 @@ class WasteReport extends Model
         'waste_type',
         'quantity_kg',
         'description',
+        'latitude',
+        'longitude',
         'status',
         'menro_remarks',
     ];
@@ -20,6 +22,8 @@ class WasteReport extends Model
     {
         return [
             'quantity_kg' => 'decimal:2',
+            'latitude' => 'float',
+            'longitude' => 'float',
         ];
     }
 

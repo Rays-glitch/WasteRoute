@@ -243,7 +243,7 @@ export default function CollectorScreen({ page, request, onSharingChange }) {
                   alignItems: 'center',
                   justifyContent: 'center',
                   borderRadius: 13,
-                  backgroundColor: schedule.status === 'completed' ? '#45d98218' : '#a8ff6012',
+                  backgroundColor: schedule.status === 'completed' ? '#45d98218' : '#63c9ff12',
                 }}>
                   <Text style={{ color: schedule.status === 'completed' ? colors.mint : colors.green, fontSize: 18 }}>
                     {schedule.status === 'completed' ? '✓' : '🚛'}

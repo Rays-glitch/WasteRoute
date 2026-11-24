@@ -39,6 +39,11 @@ Route::prefix('v1')->group(function () {
                 'show'
             ])->middleware('ability:household:read');
 
+            Route::get('/household/leaderboard', [
+                HouseholdController::class,
+                'leaderboard'
+            ])->middleware('ability:household:read');
+
             Route::get('/household/collection-schedules', [
                 CollectionScheduleController::class,
                 'householdIndex'
@@ -70,6 +75,16 @@ Route::prefix('v1')->group(function () {
                 MRFController::class,
                 'active'
             ])->middleware('ability:mrfs:read-active');
+
+            Route::get('/household/mrf-suggestions', [
+                MRFController::class,
+                'mySuggestions'
+            ])->middleware('ability:mrf-suggestions:read-own');
+
+            Route::post('/household/mrf-suggestions', [
+                MRFController::class,
+                'suggest'
+            ])->middleware('ability:mrf-suggestions:create');
 
         });
 
@@ -161,6 +176,16 @@ Route::prefix('v1')->group(function () {
                 'destroy'
             ])->middleware('ability:mrfs:delete');
 
+            Route::get('/mrf-suggestions', [
+                MRFController::class,
+                'suggestions'
+            ])->middleware('ability:mrf-suggestions:read-all');
+
+            Route::put('/mrf-suggestions/{suggestion}/review', [
+                MRFController::class,
+                'reviewSuggestion'
+            ])->middleware('ability:mrf-suggestions:review');
+
         });
 
        
@@ -177,6 +202,11 @@ Route::prefix('v1')->group(function () {
                 CollectionScheduleController::class,
                 'assigned'
             ])->middleware('ability:collection-schedules:read-assigned');
+
+            Route::get('/collector/waste-reports', [
+                WasteReportController::class,
+                'collectorReports'
+            ])->middleware('ability:waste-reports:read-local');
 
             Route::post('/collector/collection-schedules/{collectionSchedule}/location', [
                 CollectionScheduleController::class,

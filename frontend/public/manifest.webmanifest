@@ -1,0 +1,20 @@
+{
+  "id": "/",
+  "name": "WasteRoute",
+  "short_name": "WasteRoute",
+  "description": "Waste segregation, collection schedules, and live routes for Roxas, Oriental Mindoro.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#10271a",
+  "theme_color": "#10271a",
+  "icons": [
+    {
+      "src": "/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

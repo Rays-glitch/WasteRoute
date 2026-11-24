@@ -125,9 +125,9 @@ export default function HomeScreen({ user, request, onNavigate }) {
             borderRadius: 18,
             alignItems: 'center',
             justifyContent: 'center',
-            backgroundColor: '#a8ff6012',
+            backgroundColor: '#63c9ff12',
             borderWidth: 1,
-            borderColor: '#a8ff6030',
+            borderColor: '#63c9ff30',
           }}>
             <Text style={{ color: colors.green, fontSize: 12, fontWeight: '800' }}>LVL</Text>
             <Text style={{ color: colors.green, fontSize: 17, fontWeight: '800' }}>{String(level).padStart(2, '0')}</Text>

@@ -1,0 +1,220 @@
+/* Presentation only: the garden skin is limited to phone/tablet widths. */
+@media(max-width:850px) {
+  html .wr-dashboard { --wr-bg:#edf6e8; --wr-panel:#f5faee; --wr-panel-2:#dcecd1; --wr-white:#174d2a; --wr-muted:#46634c; --wr-green:#24763b; --wr-green-2:#427631; --wr-line:#bcd4ad; color:#174d2a; background:radial-gradient(ellipse at 100% 0,#bde4ae 0,transparent 40%),radial-gradient(ellipse at 0 80%,#cee7ba,transparent 45%),#edf6e8; }
+  html .wr-dashboard .wr-sidebar,html .wr-dashboard .wr-nav { background:#e4f1daf5; border-color:#b7d1a8; box-shadow:0 -5px 24px #285e2514; }
+  html .wr-dashboard .wr-nav-link { color:#385c3d!important; }
+  html .wr-dashboard .wr-nav-link.is-active { color:#175b2c!important; background:#c9e7b3; border-color:#9fc888; }
+  html .wr-dashboard .wr-nav-cta i { color:#f7fff0; background:linear-gradient(#69bd42,#247b38); border-color:#e4f1da; box-shadow:0 4px 0 #205d2c,0 8px 18px #285e2530; }
+  html .wr-dashboard :is(.wr-panel,.wr-mission,.wr-level-panel,.wr-achievements-panel,.wr-mode-card,.wr-game-style-card,.wr-question-card,.wr-category-option,.wr-admin-record,.wr-side-tip) { color:#174d2a; border:1px solid #bed6af; border-radius:23px; background:linear-gradient(145deg,#f8fbea,#e4f1d8); box-shadow:inset 0 2px #fff,0 4px 0 #d0e1c2,0 10px 24px #285e2510; }
+  html .wr-dashboard :is(.wr-hero,.wr-role-hero,.wr-admin-hero) { border-color:#a8ca96; border-radius:28px; background:radial-gradient(ellipse at 95% 0,#aad78999,transparent 45%),linear-gradient(120deg,#eaf6d9,#c3e2bc); box-shadow:inset 0 2px #fff9,0 7px 24px #285e2515; }
+  html .wr-dashboard :is(h1,h2,h3,h4,.wr-account b,.wr-points b,.wr-level-title h3,.wr-achievement-copy b,.wr-leaderboard-name,.wr-profile-row b) { color:#174d2a; }
+  html .wr-dashboard :is(.wr-hero-copy>p,.wr-role-hero p,.wr-topbar p,.wr-kicker,.wr-eyebrow,.wr-hero-foot,.wr-level-info>p,.wr-level-info>p b,.wr-mission p,.wr-reward span,.wr-account small,.wr-points small,.wr-leaderboard-foot,.wr-profile-row small,.wr-collection-next>p,.wr-collection-empty>p,.wr-achievement-copy small,.wr-footer) { color:#46634c; }
+  html .wr-dashboard .wr-primary { color:#fff!important; background:linear-gradient(#4d9f3c,#207239); border:1px solid #287139; border-radius:20px; box-shadow:0 3px 0 #18552b,0 7px 15px #28663720; }
+  html .wr-dashboard .wr-secondary { color:#246638!important; border-color:#a5c695; background:#e3f0d7; }
+  html .wr-dashboard .wr-pill { color:#356536; background:#f5f9e8b5; border-color:#a9ca94; }
+  html .wr-dashboard .wr-mission-icon { width:52px; height:52px; flex-basis:52px; font-size:24px; color:#2b6e36; background:linear-gradient(#edf7d1,#bddf96); border-radius:17px; box-shadow:0 3px 0 #a6c98a; }
+  html .wr-dashboard .wr-level-badge { color:#5c621e; border-color:#c7bb68; background:linear-gradient(#fff1a4,#e9cd63); }
+  html .wr-dashboard .wr-coin { color:#5d571b; background:linear-gradient(#fff1a1,#ebc94f); border:2px solid #d8b749; }
+  html .wr-dashboard .wr-xp-track { height:10px; background:#cedfbf; box-shadow:inset 0 2px 4px #285e2520; }
+  html .wr-dashboard .wr-xp-track span { background:linear-gradient(90deg,#3e9144,#9fca47); }
+  html .wr-dashboard .wr-achievement { background:#e7efd9; border-color:#bfcea7; }
+  html .wr-dashboard .wr-achievement.is-unlocked { background:#eff2ca; border-color:#c1cd82; }
+  html .wr-dashboard .wr-podium-step { background:linear-gradient(#d5e9ba,#e7f1d8); border-color:#b2ca98; }
+  html .wr-dashboard .wr-podium-step strong,html .wr-dashboard .wr-podium-score,html .wr-dashboard .wr-podium-name { color:#2d6133; }
+  html .wr-dashboard .wr-podium-step small { color:#45623e; }
+  html .wr-dashboard .wr-leaderboard-row.is-you { background:#d5eabf; border-color:#a5c886; }
+  html .wr-dashboard .wr-leaderboard-score { color:#356c30; }
+  html .wr-dashboard :is(input:not([type=checkbox]):not([type=range]),textarea,select) { color:#23492e; background:#f2f7e9; border-color:#b5cba8; }
+  html .wr-dashboard :is(input,textarea)::placeholder { color:#60765b; }
+  html .wr-dashboard :is(.wr-accessibility-trigger,.wr-accessibility-panel) { color:#24472f; background:#eff6e7; border-color:#b9cfa9; }
+  html .wr-dashboard .wr-accessibility-toggle small { color:#496348; }
+  html .wr-dashboard .wr-alert { color:#853b2b; background:#f9e9dc; border-color:#dba98e; }
+  html .wr-dashboard .wr-success { color:#2d6434; background:#e0efcf; border-color:#a9ca8f; }
+  .login-page,.register-page { background:radial-gradient(ellipse at 0 0,#b0de96,transparent 48%),radial-gradient(ellipse at 100% 85%,#b3dfc5,transparent 45%),#e8f5df; }
+  .login-page .login-card,.register-page .register-card { background:#f1f8e9ed; border:1px solid #b8d4a9; border-radius:30px; box-shadow:inset 0 2px #fff,0 18px 45px #285e2520; }
+  .login-page .login-card input,.register-page .register-card input,.register-page .register-card select { color:#174d2a; background:#e6f1de; border-color:#b6cfa7; border-radius:18px; }
+  .login-page .login-submit { color:#fff; border-radius:24px; background:linear-gradient(#50a437,#217239); box-shadow:0 4px 0 #19532b,0 8px 18px #285e2520; }
+  .login-page .login-heading h1 { color:#174d2a; }
+  .eco-login-trail { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:23px; }
+  .eco-login-trail span { display:grid; justify-items:center; gap:6px; padding:11px 3px; border:1px solid #bcd5a4; border-radius:17px; background:linear-gradient(#f7f9dc,#d7ebba); color:#2d5b30; font-size:10px; font-weight:700; box-shadow:0 3px 0 #c1d7a9; }
+  .eco-login-trail i { font-size:21px; color:#3d8734; }
+  .eco-login-trail span:last-child i { color:#aa7d16; }
+  .wr-missions { gap:15px; }
+}
+@media(min-width:851px) { .eco-login-trail { display:none; } }
+
+/* Illustrated eco-adventure skin; all actions retain their existing behavior. */
+@media(max-width:850px) {
+  html .wr-dashboard,.login-page,.register-page {
+    background:linear-gradient(#efffec18,#efffec18),url('/images/eco-adventure-garden.png') center bottom / cover fixed;
+  }
+  html .wr-dashboard .wr-main { background:#e9f7d95c; }
+  html .wr-dashboard .wr-topbar { padding:12px; border:2px solid #efffd2; border-radius:22px; background:#eef8dfed; box-shadow:0 4px 0 #457b3440; }
+  html .wr-dashboard .wr-topbar h1 {
+    display:inline-block; padding:8px 14px; border:2px solid #78421d; border-radius:12px 18px 12px 18px;
+    color:#fff9df; background:repeating-linear-gradient(0deg,#ffffff00 0 6px,#5d2e1812 7px 8px),linear-gradient(#be833e,#975329);
+    box-shadow:inset 0 2px #edbd6a,0 3px 0 #653719; text-shadow:0 2px #603915; font-size:20px;
+  }
+  html .wr-dashboard :is(.wr-panel,.wr-mission,.wr-level-panel,.wr-achievements-panel,.wr-mode-card,.wr-game-style-card,.wr-category-option) {
+    border:2px solid #d5d79b; background:linear-gradient(140deg,#fffde8f7,#f0f5cef7); box-shadow:inset 0 2px #fff,0 4px 0 #91aa5966,0 8px 20px #285e2519;
+  }
+  html .wr-dashboard .wr-hero { min-height:300px; padding-bottom:150px; background:linear-gradient(#f2fbdfee 0%,#f2fbdfe8 43%,transparent 70%),url('/images/eco-adventure-garden.png') center bottom / cover; border:3px solid #ddf3b1; }
+  html .wr-dashboard .wr-hero h2 { font-size:25px; }
+  html .wr-dashboard .wr-hero-foot { color:#173e20; background:#f5f9dfed; padding:7px 9px; border-radius:12px; bottom:10px; left:12px; right:12px; }
+  html .wr-dashboard .wr-hero-art { display:none; }
+  html .wr-dashboard .wr-missions { grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
+  html .wr-dashboard .wr-mission { display:flex; flex-direction:column; align-items:center; padding:14px 7px; text-align:center; border-radius:20px; gap:8px; }
+  html .wr-dashboard .wr-mission-content .wr-kicker,html .wr-dashboard .wr-mission p { display:none; }
+  html .wr-dashboard .wr-mission h3 { font-size:12px; line-height:1.35; margin:0; }
+  html .wr-dashboard .wr-reward { align-items:center; font-size:9px; margin-top:auto; }
+  html .wr-dashboard .wr-reward>i,html .wr-dashboard .wr-reward>span { display:none; }
+  html .wr-dashboard .wr-primary { background:linear-gradient(#87cd35 0%,#4da521 48%,#258334 52%,#187232); border:2px solid #f4ffda; box-shadow:0 3px 0 #285b28,0 6px 12px #234f2426; text-shadow:0 1px #1d572c; }
+  html .wr-dashboard .wr-level-badge { border:3px solid #fff3a2; color:#6d460d; background:linear-gradient(135deg,#fff3a3,#f1bb2d,#ffe27d); box-shadow:0 3px 0 #b38426; border-radius:15px 15px 24px 24px; }
+  html .wr-dashboard .wr-sidebar { background:#edf8e4ed; }
+  html .wr-dashboard .wr-nav { border:2px solid #c5dfac; border-bottom:0; border-radius:24px 24px 0 0; background:#f4fae9f5; }
+  .login-page { align-items:flex-start; padding:90px 22px 230px; min-height:100svh; }
+  .login-page .login-card { background:linear-gradient(#f3fbe9e8,#dff0d0ed); border:3px solid #faffeb; border-radius:30px; box-shadow:0 6px 0 #539c4c55,0 15px 30px #1c68262b; }
+  .login-page .login-brand { color:#14522a; font-size:29px; font-weight:900; text-shadow:0 2px #fff; }
+  .login-page .login-submit { border:2px solid #eaffce; background:linear-gradient(#7bc92c,#248d30 55%,#16652c); box-shadow:0 3px 0 #19532b; }
+  .register-page { padding:36px 17px 160px; }
+  .register-page .register-card { background:#f1f8e9ee; border:3px solid #faffeb; }
+}
+
+/* Complete mobile coverage across household, operations, and public screens. */
+@media(max-width:850px) {
+  html .app { background:linear-gradient(#f0f9e9c9,#f0f9e9d9),url('/images/eco-adventure-garden.png') center bottom / cover fixed; }
+  html .app .navbar { background:#edf8e7ee; border-color:#bdd5a7; }
+  html .app .hero-section { background:linear-gradient(#ecf7dfed,transparent),url('/images/eco-adventure-garden.png') center bottom / cover; padding-bottom:180px; }
+  html .app :is(.feature-card,.progress-step) { background:#f7f9e5f2; border:2px solid #ced5a3; border-radius:22px; box-shadow:0 4px 0 #a8bf7955; }
+  html .app :is(.primary-btn,.register-btn),html .register-page .register-submit { color:#fff; background:linear-gradient(#7cc738,#267d31); border:2px solid #f6ffe2; border-radius:22px; box-shadow:0 3px 0 #315c28; }
+  html .register-page .register-story { color:#204b2d; background:linear-gradient(#e9f5e2e8,#d3e8c9e8); border-color:#b5d39e; }
+  html .register-page .register-story :is(h2,h2 em,p,b,small),html .register-page :is(.register-heading h1,.register-heading p,.register-form-group label) { color:#214b2d; }
+  html .wr-dashboard :is(.wr-role-hero,.wr-admin-hero) { color:#174d2a; background:linear-gradient(#f4f8e4f5,#f4f8e4d9),url('/images/eco-adventure-garden.png') center 75% / cover; border:2px solid #b6cf96; border-radius:26px; }
+  html .wr-dashboard :is(.wr-role-hero-icon,.wr-module-art,.wr-rank-icon,.wr-profile-avatar,.wr-avatar) { color:#35733b; background:linear-gradient(#edf6ca,#bfdf98); border-color:#acc786; }
+  html .wr-dashboard :is(.wr-admin-stat,.wr-collector-stop,.wr-location-consent,.wr-empty-state,.wr-report-item,.wr-mrf-suggestion-item,.wr-mrf-suggest-location,.wr-report-location-control,.wr-result-stats>div,.wr-game-feedback,.wr-collector-stop-meta) { color:#244c2e; background:linear-gradient(#fbfcecf5,#eaf3d6f5); border-color:#bcd09f; border-radius:17px; }
+  html .wr-dashboard :is(.wr-admin-stat small,.wr-admin-stat em,.wr-admin-stat span,.wr-collector-stop-details p,.wr-collector-stop-meta,.wr-location-consent p,.wr-empty-state p,.wr-report-copy p,.wr-report-copy small,.wr-menro-report-description,.wr-menro-report-heading p,.wr-schedule-details>p,.wr-schedule-meta,.wr-mrf-address,.wr-mrf-description,.wr-mrf-contact,.wr-form-note,.wr-profile-form-actions p,.wr-mrf-suggest-intro,.wr-mrf-suggest-location small,.wr-mrf-suggestion-item small) { color:#496447; }
+  html .wr-dashboard :is(.wr-admin-stat>b,.wr-report-copy b,.wr-mrf-suggestion-item b,.wr-mrf-suggest-location b,.wr-profile-rank b,.wr-mode-copy b,.wr-category-label b,.wr-result-stats b,.wr-menro-report-heading b) { color:#244b2b; }
+  html .wr-dashboard :is(.wr-question-copy>p,.wr-mode-copy small,.wr-mode-copy em,.wr-game-intro p,.wr-game-style-card small,.wr-game-style-card p,.wr-game-progress-head,.wr-game-actions>span,.wr-feedback-copy>p,.wr-category-label small,.wr-result-stats span,.wr-game-result>p,.wr-profile-rank small,.wr-profile-rank p) { color:#48603e; }
+  html .wr-dashboard :is(.wr-game-intro-icon,.wr-result-emblem) { color:#87600c; background:linear-gradient(#fff4a1,#efcc56); border:2px solid #dbc26e; box-shadow:0 4px 0 #c3a24c; }
+  html .wr-dashboard .wr-game-feedback.is-correct { background:#e4f1c9; border-color:#9cc46d; }
+  html .wr-dashboard .wr-game-feedback.is-incorrect { background:#fff1d4; border-color:#d7ba7a; }
+  html .wr-dashboard .wr-points-pop,html .wr-dashboard .wr-points-pop small { color:#34782e; text-shadow:0 1px #fff; }
+  html .wr-dashboard .wr-catcher-game { background:#e0efcd; border-color:#aac88a; }
+  html .wr-dashboard .wr-catcher-arena { background:linear-gradient(#d9f3ecaa,#daebbaaa),url('/images/eco-adventure-garden.png') center 60% / cover; }
+  html .wr-dashboard :is(.wr-filter-switch,.wr-report-filter,.wr-font-size-control button,.wr-speech-test,.wr-icon-button,.wr-pagination button) { color:#315936; background:#e4efcf; border-color:#b1c797; }
+  html .wr-dashboard .wr-filter-switch button { color:#3b5d37; }
+  html .wr-dashboard .wr-filter-switch button.is-selected { color:#fff; background:#3b813a; }
+  html .wr-dashboard .wr-status { color:#495e31; background:#e4ecc7; }
+  html .wr-dashboard :is(.wr-status.is-approved,.wr-status.is-active,.wr-status.is-completed) { color:#286331; background:#d7e9b9; }
+  html .wr-dashboard :is(.wr-status.is-pending,.wr-status.is-scheduled) { color:#705313; background:#f7e9b2; }
+  html .wr-dashboard :is(.wr-status.is-rejected,.wr-status.is-cancelled) { color:#873e30; background:#f4dacf; }
+  html .wr-dashboard .wr-live-map { background:#eef6dd; border-color:#abc68e; }
+  html .wr-dashboard .wr-live-map>p { color:#365b36; background:#edf4dd; }
+  html .wr-dashboard :is(.wr-household-location-status,.wr-location-waiting,.wr-collector-reports-intro) { color:#46643e; }
+  html .wr-dashboard .wr-waste-map-game-shell { background:#e6efcb; border-color:#acbf80; }
+  html .wr-dashboard .wr-waste-map-game-header b,html .wr-dashboard .wr-waste-map-stats b { color:#244a2b; }
+  html .wr-dashboard .wr-waste-map-game-header small,html .wr-dashboard .wr-waste-map-stats small { color:#4c643c; }
+  html .wr-dashboard .wr-waste-map-stats>div { background:#f8f9e5; border-color:#bdcca0; }
+  html .wr-dashboard .wr-waste-map-live { color:#2e652f; background:#d6eab8; }
+  html .wr-dashboard .wr-accessibility-panel { max-height:calc(100dvh - 165px); overflow-y:auto; }
+  html .wr-dashboard .wr-font-size-control button,html .wr-dashboard .wr-accessibility-size { color:#315936; }
+  html .wr-dashboard .wr-primary:disabled { opacity:.6; }
+  html[data-reduce-motion="true"] .wr-dashboard * { animation:none!important; scroll-behavior:auto!important; }
+}
+
+/* One mascot group on the mobile landing page, with readable card labels. */
+@media(max-width:850px) {
+  html .app { background:linear-gradient(160deg,#e1f4d9,#f3f8e8); }
+  html .app .hero-section { padding-bottom:28px; background:linear-gradient(#bdebf1,#dff2c6); }
+  html .app .hero-image-container { min-height:0; background:none; border:2px solid #d8edc0; border-radius:24px; box-shadow:0 6px 18px #285e2520; }
+  html .app .hero-image-container picture { display:block; width:100%; }
+  html .app .hero-image { display:block; width:100%; max-width:none; height:auto; mix-blend-mode:normal; object-fit:contain; }
+  html .app .hero-level-card { position:static; width:100%; border:0; border-radius:0; background:#eff8df; box-shadow:none; }
+  html .app .progress-step-copy b { color:#214a2c; font-size:15px; line-height:1.4; }
+  html .app .progress-step-copy>span { color:#405b3d; font-size:13px; line-height:1.5; }
+  html .app .progress-step-copy small { color:#426d31; font-size:10px; }
+  html .app .progress-step { padding:15px 12px; }
+  html .app .progress-reward { color:#fff; background:#315f2e; font-size:10px; }
+  html .app .hero-content>p { color:#345a41; font-size:15px; }
+  html .app .hero-level-card b { color:#214a2c; }
+  html .app .hero-level-card small { color:#49633c; }
+  html .app .feature-card p { color:#425e40; font-size:14px; }
+  html .app .feature-card h3 { color:#214a2c; }
+}
+
+/* Mobile legibility for report, MRF, sorting, and schedule content. */
+@media(max-width:850px) {
+  html .wr-dashboard :is(.wr-report-form,.wr-profile-form,.wr-mrf-suggest-form) label>span,
+  html .wr-dashboard :is(.wr-report-stats,.wr-schedule-summary-card,.wr-profile-rank) small,
+  html .wr-dashboard :is(.wr-mode-copy,.wr-category-label,.wr-game-style-card) b {
+    color:#203f28!important;
+    font-size:13px;
+    line-height:1.5;
+  }
+  html .wr-dashboard :is(.wr-report-form,.wr-profile-form,.wr-mrf-suggest-form) label small,
+  html .wr-dashboard :is(.wr-report-stats>.wr-panel>span,.wr-schedule-summary-card small,.wr-schedule-action small,.wr-schedule-meta,.wr-report-copy small,.wr-report-copy p,.wr-report-remarks,.wr-mrf-address,.wr-mrf-description,.wr-mrf-contact,.wr-mrf-contact a,.wr-mrf-suggestion-item small,.wr-mrf-suggest-location small,.wr-form-note,.wr-report-location-coordinates,.wr-report-location-message,.wr-mode-copy small,.wr-mode-copy em,.wr-mode-gate,.wr-category-label small,.wr-game-style-card small,.wr-game-actions>span,.wr-game-progress-head small,.wr-catcher-prompt small,.wr-result-stats span,.wr-game-result>p,.wr-feedback-copy>p) {
+    color:#3d5638!important;
+    font-size:12px;
+    line-height:1.55;
+  }
+  html .wr-dashboard :is(.wr-report-filter,.wr-search-field,.wr-select-field) { color:#274b2c; background:#f3f7e7!important; border-color:#9db68b!important; }
+  html .wr-dashboard :is(input:not([type=checkbox]):not([type=range]),select,textarea,option) { color:#203f28!important; background:#f4f8e9!important; font-size:14px; }
+  html .wr-dashboard :is(input,textarea)::placeholder { color:#52664b!important; opacity:1; }
+  html .wr-dashboard :is(.wr-household-location-status,.wr-household-location-status.is-live,.wr-game-progress-head,.wr-mode-copy em,.wr-mrf-earned-points) { color:#275c31!important; }
+  html .wr-dashboard .wr-household-schedule-overdue { color:#754516!important; background:#fff0ca; border:1px solid #d6b97e; padding:9px; border-radius:9px; font-size:12px!important; }
+  html .wr-dashboard :is(.wr-status,.wr-kicker) { font-size:10px; }
+  html .wr-dashboard .wr-status.is-pending,html .wr-dashboard .wr-status.is-scheduled { color:#674913!important; background:#fae9b6!important; }
+  html .wr-dashboard :is(.wr-status.is-active,.wr-status.is-approved,.wr-status.is-completed) { color:#24512c!important; background:#dcebc5!important; }
+  html .wr-dashboard :is(.wr-status.is-rejected,.wr-status.is-cancelled) { color:#7b3328!important; background:#f7ded3!important; }
+  html .wr-dashboard .wr-mrf-card:hover,html .wr-dashboard .wr-category-option:hover,html .wr-dashboard .wr-mode-card:hover { background:#e6f0d2!important; }
+  html .wr-dashboard :is(.wr-category-option.is-selected,.wr-mode-card.is-selected,.wr-game-style-card.is-selected) { background:#dcebbe!important; border-color:#609146!important; }
+  html .wr-dashboard :is(.wr-report-location-button.is-set,.wr-primary,.wr-primary span) { color:#fff!important; }
+  html .wr-dashboard .wr-report-location-button.is-set { background:#2a6c35!important; }
+  html .wr-dashboard .wr-catcher-prompt { background:#f4f8e8ed; border-radius:10px; padding:8px; }
+  html .wr-dashboard .wr-catcher-bin { color:#f5fff0!important; background:#173c25!important; }
+  html .wr-dashboard .wr-catcher-bin b { color:#f5fff0!important; }
+  html .wr-dashboard .wr-catcher-bin small { color:#d2e2c8!important; font-size:10px; }
+  html .wr-dashboard .wr-falling-waste b { color:#fff!important; background:#173c25!important; }
+  html .wr-dashboard :is(.wr-report-stats>.wr-panel,.wr-schedule-summary-card,.wr-mrf-card,.wr-report-form-panel,.wr-report-list-panel,.wr-mode-card,.wr-game-panel) { opacity:1; }
+  html .wr-dashboard .wr-mrf-suggestion-item>div>small { white-space:normal; overflow-wrap:anywhere; }
+}
+
+/* Black body copy on the mobile MENRO and collector light surfaces. */
+@media(max-width:850px) {
+  html .wr-role-dashboard { --wr-muted:#111111; }
+  html .wr-role-dashboard :is(
+    .wr-topbar p,.wr-eyebrow,.wr-kicker,.wr-account small,.wr-side-caption,.wr-side-tip p,.wr-footer,
+    .wr-role-hero p,.wr-section-title p,.wr-admin-stat>small,.wr-admin-stat>em,
+    .wr-admin-stats>.wr-panel>small,.wr-admin-stats>.wr-panel>span,
+    .wr-admin-form label,.wr-admin-form label small,.wr-admin-form-grid label,.wr-menro-remarks,
+    .wr-admin-record-main p,.wr-menro-report-heading>p,.wr-menro-report-description,
+    .wr-collector-stop-details>p,.wr-collector-stop-meta,.wr-collector-stop-meta>span,
+    .wr-location-consent p,.wr-location-waiting,.wr-empty-state p,
+    .wr-collector-reports-intro,.wr-collector-reports-empty,.wr-live-map>p,
+    .wr-mrf-address,.wr-mrf-description,.wr-mrf-contact,.wr-mrf-contact a,
+    .wr-pagination,.wr-pagination b,.wr-accessibility-heading small,.wr-accessibility-toggle small,
+    .wr-accessibility-size,.wr-speech-test span,
+    .wr-waste-map-game-header small,.wr-waste-map-stats small,.wr-report-map-popup small,.wr-report-map-popup p
+  ) { color:#111111!important; }
+  html .wr-role-dashboard :is(.wr-admin-form,.wr-menro-remarks) :is(input,textarea,select,option) { color:#111111!important; }
+  html .wr-role-dashboard :is(.wr-admin-form,.wr-menro-remarks) :is(input,textarea)::placeholder { color:#111111!important; opacity:1; }
+  html .wr-role-dashboard :is(.wr-admin-stat>em,.wr-admin-form label small,.wr-admin-record-main p,.wr-menro-report-heading>p,.wr-menro-report-description,.wr-collector-stop-meta,.wr-location-consent p,.wr-collector-reports-intro) { font-size:12px; line-height:1.55; }
+}
+
+/* Visible sign-out controls on every mobile account. */
+@media(max-width:850px) {
+  html .wr-dashboard :is(.wr-mobile-logout,.wr-logout) {
+    color:#111!important;
+    background:#fff4df!important;
+    border:2px solid #7b5c32!important;
+    border-radius:12px;
+    min-width:44px;
+    min-height:44px;
+    opacity:1;
+    box-shadow:0 2px 0 #b89d70;
+    cursor:pointer;
+  }
+  html .wr-dashboard :is(.wr-mobile-logout,.wr-logout) i { color:#111!important; opacity:1; font-size:18px; }
+  html .wr-dashboard :is(.wr-mobile-logout,.wr-logout):hover { background:#f4dfb7!important; }
+  html .wr-dashboard :is(.wr-mobile-logout,.wr-logout):focus-visible { outline:3px solid #225f30; outline-offset:3px; }
+}

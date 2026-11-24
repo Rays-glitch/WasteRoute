@@ -14,6 +14,8 @@ class WasteReportResource extends JsonResource
             'waste_type' => $this->waste_type,
             'quantity_kg' => $this->quantity_kg,
             'description' => $this->description,
+            'latitude' => $this->latitude,
+            'longitude' => $this->longitude,
             'status' => $this->status,
             'menro_remarks' => $this->menro_remarks,
             'household_name' => $this->whenLoaded(

@@ -17,6 +17,11 @@ class WasteReportPolicy
         return $user->role === 'household';
     }
 
+    public function viewCollectorReports(User $user): bool
+    {
+        return $user->role === 'collector';
+    }
+
     public function view(User $user, WasteReport $wasteReport): bool
     {
         return $user->role === 'menro'

@@ -1,0 +1,395 @@
+﻿/* Soft theme: lower glare than white while keeping text and controls clear. */
+html[data-theme="soft"] .wr-dashboard {
+  --wr-bg: #e8eee6;
+  --wr-panel: #f1f4ed;
+  --wr-panel-2: #e1e9de;
+  --wr-line: #c7d3c5;
+  --wr-white: #263b2d;
+  --wr-muted: #506455;
+  --wr-green: #236b3d;
+  --wr-green-2: #477b3c;
+  background: var(--wr-bg);
+  color: var(--wr-white);
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-sidebar {
+  border-color: #c9d5c7;
+  background: #e0e8dd;
+}
+
+html[data-theme="soft"] .wr-dashboard :is(.wr-side-tip, .wr-level-panel, .wr-panel, .wr-collection-panel, .wr-game-panel, .wr-mode-card, .wr-category-option, .wr-admin-form-panel, .wr-admin-stat, .wr-collector-stop, .wr-location-consent, .wr-empty-state, .wr-result-stats > div) {
+  border-color: var(--wr-line);
+  background: #f1f4ed;
+  color: var(--wr-white);
+  box-shadow: 0 4px 16px #263b2d0a;
+}
+
+html[data-theme="soft"] .wr-dashboard :is(.wr-hero, .wr-role-hero, .wr-admin-hero) {
+  border-color: #c1d3bf;
+  background: radial-gradient(ellipse at 78% 35%, #d5e5cd 0%, transparent 42%), linear-gradient(115deg, #e4ece0, #dce8d8 60%, #eaf0e6);
+  box-shadow: 0 6px 20px #263b2d0a;
+}
+
+html[data-theme="soft"] .wr-dashboard :is(.wr-hero h2, .wr-role-hero h2, .wr-panel h2, .wr-panel h3, .wr-schedule-details h3, .wr-admin-record h3, .wr-question-copy h2, .wr-question-copy h3, .wr-game-intro h2, .wr-game-intro h3, .wr-collection-next h3, .wr-account b, .wr-points b, .wr-level-title h3, .wr-admin-stat > b) {
+  color: #263b2d;
+}
+
+html[data-theme="soft"] .wr-dashboard :is(.wr-hero-copy > p, .wr-role-hero p, .wr-topbar p, .wr-section-title p, .wr-mission p, .wr-collection-next > p, .wr-collection-empty > p, .wr-schedule-details > p, .wr-admin-record p, .wr-game-intro p, .wr-question-copy > p, .wr-account small, .wr-footer, .wr-location-consent p, .wr-question-hint) {
+  color: #506455;
+}
+
+html[data-theme="soft"] .wr-dashboard :is(.wr-eyebrow, .wr-kicker, .wr-side-caption, .wr-admin-stat > small, .wr-admin-stats > .wr-panel > small, .wr-mode-copy > small, .wr-category-label small, .wr-game-actions > span, .wr-game-progress-head, .wr-result-stats span) {
+  color: #536957;
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-nav-link {
+  color: #405a47 !important;
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-nav-link:hover,
+html[data-theme="soft"] .wr-dashboard .wr-nav-link.is-active {
+  border-color: #c5d7c2;
+  color: #1e5e35 !important;
+  background: #dce9d8;
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-nav-cta i {
+  border-color: #e8eee6;
+  color: #143b22;
+  background: linear-gradient(145deg, #c6dfaa, #87bd78);
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-xp-track,
+html[data-theme="soft"] .wr-dashboard .wr-game-progress,
+html[data-theme="soft"] .wr-dashboard .wr-mission-progress > span {
+  background-color: #d1ddd0;
+}
+
+html[data-theme="soft"] .wr-dashboard :is(input:not([type="checkbox"]):not([type="range"]), select, textarea) {
+  border-color: #becdbd;
+  background-color: #f6f7f1;
+  color: #263b2d;
+}
+
+html[data-theme="soft"] .wr-dashboard :is(input, textarea)::placeholder {
+  color: #627364;
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-accessibility-trigger,
+html[data-theme="soft"] .wr-dashboard .wr-accessibility-panel {
+  border-color: #c7d3c5;
+  background: #edf1e9;
+  color: #263b2d;
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-accessibility-heading small,
+html[data-theme="soft"] .wr-dashboard .wr-accessibility-toggle small {
+  color: #526858;
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-font-size-control button {
+  border-color: #bdcbbc;
+  background: #e2e9df;
+  color: #263d2f;
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-role-hero-icon {
+  border-color: #bdd2b9;
+  color: #28633d;
+  background: radial-gradient(circle at 35% 30%, #d2e7ca, #b7d3af 72%);
+  box-shadow: none;
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-alert {
+  border-color: #e4b5ad;
+  color: #7a3028;
+  background: #f7e9e5;
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-success {
+  border-color: #b7d1b2;
+  color: #275b35;
+  background: #e7f0e3;
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-status {
+  color: #3f563f;
+  background: #e0e9dc;
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-live-map,
+html[data-theme="soft"] .wr-dashboard .wr-live-map p {
+  border-color: #c7d3c5;
+  color: #405747;
+  background: #e8eee6;
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-skeleton-screen {
+  background: #e8eee6;
+}
+
+html[data-theme="soft"] .wr-dashboard :is(.wr-mission, .wr-game-style-card, .wr-question-card, .wr-collection-action, .wr-schedule-summary-card, .wr-schedule-action, .wr-mrf-card, .wr-report-card, .wr-admin-record, .wr-menro-report, .wr-schedule-card, .wr-profile-row, .wr-collector-stop-meta) {
+  border-color: #c7d3c5;
+  background-color: #f1f4ed;
+  color: #263b2d;
+}
+
+html[data-theme="soft"] .wr-dashboard :is(.wr-mission h3, .wr-game-style-card b, .wr-question-card h3, .wr-mrf-card h3, .wr-report-card h3, .wr-admin-record h3, .wr-menro-report b, .wr-schedule-card h3, .wr-profile-row b) {
+  color: #263b2d;
+}
+
+html[data-theme="soft"] .wr-dashboard :is(.wr-mission p, .wr-mission-progress small, .wr-reward span, .wr-game-style-card p, .wr-question-card p, .wr-schedule-meta, .wr-mrf-address, .wr-report-card p, .wr-menro-report-description, .wr-menro-report-heading p, .wr-profile-row small, .wr-collector-stop-meta, .wr-side-tip p) {
+  color: #506455;
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-mission-icon,
+html[data-theme="soft"] .wr-dashboard .wr-admin-stat-icon,
+html[data-theme="soft"] .wr-dashboard .wr-calendar-icon,
+html[data-theme="soft"] .wr-dashboard .wr-summary-icon,
+html[data-theme="soft"] .wr-dashboard .wr-report-type-icon {
+  border-color: #c5d7c2;
+  color: #236b3d;
+  background: #e2ebde;
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-game-feedback.is-correct {
+  border-color: #b8d4b4;
+  color: #285a35;
+  background: linear-gradient(100deg, #e2efdd, #f1f4ed 75%);
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-game-feedback.is-incorrect {
+  border-color: #dfc9a9;
+  color: #664d2b;
+  background: linear-gradient(100deg, #f3eadc, #f1f4ed 75%);
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-catcher-game {
+  border-color: #c7d3c5;
+  background: radial-gradient(ellipse at 50% 5%, #dcebd7, transparent 55%), #eef2e9;
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-catcher-arena {
+  border: 1px solid #c9d6c6;
+  background: linear-gradient(180deg, #e3ecdf 0%, #d9e5d5 70%, #cfdfc9 100%);
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-catcher-prompt small,
+html[data-theme="soft"] .wr-dashboard .wr-catcher-bin small {
+  color: #526858;
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-falling-waste b {
+  border-color: #c2d4be;
+  color: #263b2d;
+  background: #f1f4edeF;
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-catcher-bin {
+  color: #263b2d;
+  background: #edf2e9;
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-catcher-bin:hover:not(:disabled),
+html[data-theme="soft"] .wr-dashboard .wr-catcher-bin:focus-visible {
+  background: #dfeadb;
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-date-badge {
+  border-color: #bfd1bb;
+  color: #236b3d;
+  background: #e0ebdc;
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-date-badge small {
+  color: #405b47;
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-leaderboard-panel {
+  background: radial-gradient(ellipse at 100% 0, #dfebd8, transparent 48%), #f1f4ed;
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-leaderboard-row.is-you {
+  border-color: #b7d1b2;
+  background: #e3eddf;
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-leaderboard-rank {
+  color: #405747;
+  background: #e0e8dc;
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-leaderboard-rank.is-top-1 {
+  color: #183b22;
+  background: #c7dfa9;
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-leaderboard-rank.is-top-2 {
+  color: #fff;
+  background: #65796a;
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-leaderboard-rank.is-top-3 {
+  color: #fff;
+  background: #8a6038;
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-leaderboard-name {
+  color: #263b2d;
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-leaderboard-name small {
+  color: #285b37;
+  background: #dce9d8;
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-leaderboard-score {
+  color: #285b37;
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-leaderboard-foot {
+  color: #536957;
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-podium-name {
+  color: #263b2d;
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-podium-score {
+  color: #35653b;
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-podium-step {
+  border-color: #c7d3c5;
+  background: linear-gradient(180deg, #e4ecdf, #edf1e9);
+}
+
+html[data-theme="soft"] .wr-dashboard .place-1 .wr-podium-step {
+  border-color: #a5c68f;
+  background: linear-gradient(180deg, #dcebcf, #eaf1e5);
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-podium-step strong {
+  color: #405747;
+}
+
+html[data-theme="soft"] .wr-dashboard .place-1 .wr-podium-step strong {
+  color: #28633d;
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-podium-step small {
+  color: #526858;
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-achievements-panel {
+  border-color: #c7d3c5;
+  background: radial-gradient(ellipse at 100% 0, #dce9d8, transparent 48%), #f1f4ed;
+  box-shadow: 0 4px 16px #263b2d0a;
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-achievements-heading h2,
+html[data-theme="soft"] .wr-dashboard .wr-achievement-copy b {
+  color: #263b2d;
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-achievements-heading p,
+html[data-theme="soft"] .wr-dashboard .wr-achievement-copy small {
+  color: #506455;
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-achievement {
+  border-color: #c7d3c5;
+  background: #e8eee6;
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-achievement.is-unlocked {
+  border-color: #9dbf98;
+  background: #e3eddf;
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-achievement-icon {
+  color: #586b5a;
+  background: #dce5d9;
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-achievement.is-unlocked .wr-achievement-icon {
+  color: #fff;
+  background: #347746;
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-status.is-pending,
+html[data-theme="soft"] .wr-dashboard .wr-status.is-scheduled {
+  border-color: #d7c89f;
+  color: #654f1f;
+  background: #f1ead5;
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-status.is-completed,
+html[data-theme="soft"] .wr-dashboard .wr-status.is-approved,
+html[data-theme="soft"] .wr-dashboard .wr-status.is-active {
+  border-color: #bad3b5;
+  color: #285a35;
+  background: #e2eddd;
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-status.is-rejected,
+html[data-theme="soft"] .wr-dashboard .wr-status.is-cancelled {
+  border-color: #e1bcb4;
+  color: #7a3028;
+  background: #f4e5e1;
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-household-schedule-overdue {
+  border-color: #dfc99d;
+  color: #654d1e !important;
+  background: #f1ead5;
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-legacy-barangay {
+  border-color: #d9c99c;
+  color: #5f4b21;
+  background: #f1ead8;
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-legacy-barangay a {
+  color: #4f431f !important;
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-icon-button {
+  border-color: #c3d0c1;
+  color: #405747;
+  background: #e7ede3;
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-icon-button.is-danger {
+  border-color: #e2c4bd;
+  color: #813c33;
+  background: #f3e8e4;
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-logout {
+  color: #405747;
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-logout:hover {
+  color: #813c33;
+  background: #f3e8e4;
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-state {
+  background: #e8eee6;
+  color: #263b2d;
+}
+
+html[data-theme="soft"] .wr-dashboard .wr-state p {
+  color: #506455;
+}
+
+html[data-high-contrast="true"][data-theme="soft"] .wr-dashboard {
+  --wr-muted: #344a39;
+  --wr-line: #9eaf9c;
+}
+
+html[data-high-contrast="true"][data-theme="soft"] .wr-dashboard :is(.wr-hero-copy > p, .wr-role-hero p, .wr-topbar p, .wr-section-title p, .wr-mission p, .wr-collection-next > p, .wr-schedule-details > p, .wr-admin-record p, .wr-account small) {
+  color: #344a39;
+}

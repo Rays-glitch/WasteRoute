@@ -4,10 +4,111 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\MRF;
+use App\Models\MRFSuggestion;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 use Illuminate\Http\Request;
 
 class MRFController extends Controller
 {
+    public function mySuggestions(Request $request)
+    {
+        $household = $request->user()->household;
+        abort_unless($household, 404, 'Household profile not found.');
+
+        return response()->json(['data' => $household->mrfSuggestions()->latest()->get()]);
+    }
+
+    public function suggest(Request $request)
+    {
+        $household = $request->user()->household;
+        abort_unless($household, 404, 'Household profile not found.');
+
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'barangay' => ['required', 'string', 'max:100'],
+            'address' => ['required', 'string', 'max:1000'],
+            'latitude' => ['required', 'numeric', 'between:-90,90'],
+            'longitude' => ['required', 'numeric', 'between:-180,180'],
+            'description' => ['nullable', 'string', 'max:2000'],
+        ]);
+
+        $suggestion = $household->mrfSuggestions()->create($validated);
+
+        return response()->json([
+            'message' => 'MRF suggestion sent to MENRO for verification.',
+            'data' => $suggestion,
+            'points_on_approval' => 20,
+        ], 201);
+    }
+
+    public function suggestions()
+    {
+        $suggestions = MRFSuggestion::with('household.user:id,name')
+            ->latest()
+            ->get();
+
+        return response()->json(['data' => $suggestions]);
+    }
+
+    public function reviewSuggestion(Request $request, MRFSuggestion $suggestion)
+    {
+        $validated = $request->validate([
+            'status' => ['required', Rule::in(['approved', 'rejected'])],
+        ]);
+
+        $result = DB::transaction(function () use ($request, $suggestion, $validated) {
+            $locked = MRFSuggestion::query()->lockForUpdate()->findOrFail($suggestion->id);
+            if ($locked->status !== 'pending') {
+                return ['conflict' => true];
+            }
+
+            $pointsAwarded = 0;
+            $mrfId = null;
+            if ($validated['status'] === 'approved') {
+                $mrf = MRF::create([
+                    'name' => $locked->name,
+                    'barangay' => $locked->barangay,
+                    'address' => $locked->address,
+                    'latitude' => $locked->latitude,
+                    'longitude' => $locked->longitude,
+                    'description' => $locked->description,
+                    'status' => 'active',
+                    'created_by' => $request->user()->id,
+                ]);
+                $mrfId = $mrf->id;
+                $pointsAwarded = 20;
+                $household = $locked->household()->lockForUpdate()->firstOrFail();
+                $household->increment('eco_points', $pointsAwarded);
+                $household->increment('xp', $pointsAwarded);
+                $household->refresh();
+                $household->update(['level' => max(1, (int) floor($household->xp / 100) + 1)]);
+            }
+
+            $locked->update([
+                'status' => $validated['status'],
+                'reviewed_by' => $request->user()->id,
+                'mrf_id' => $mrfId,
+                'points_awarded' => $pointsAwarded,
+                'reviewed_at' => now(),
+            ]);
+
+            return ['suggestion' => $locked->fresh(), 'points_awarded' => $pointsAwarded];
+        });
+
+        if ($result['conflict'] ?? false) {
+            return response()->json(['message' => 'This suggestion has already been reviewed.'], 409);
+        }
+
+        return response()->json([
+            'message' => $validated['status'] === 'approved'
+                ? 'Suggestion approved, added to the active MRF directory, and 20 eco points awarded.'
+                : 'Suggestion rejected.',
+            'data' => $result['suggestion'],
+            'points_awarded' => $result['points_awarded'],
+        ]);
+    }
+
     // MENRO: View all MRF locations
     public function index()
     {

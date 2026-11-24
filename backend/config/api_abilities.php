@@ -11,6 +11,8 @@ return [
             'waste-reports:create',
             'waste-reports:read-own',
             'mrfs:read-active',
+            'mrf-suggestions:create',
+            'mrf-suggestions:read-own',
             'game:play',
         ],
         'menro' => [
@@ -28,6 +30,8 @@ return [
             'mrfs:create',
             'mrfs:update',
             'mrfs:delete',
+            'mrf-suggestions:read-all',
+            'mrf-suggestions:review',
         ],
         'collector' => [
             'profile:read',
@@ -36,6 +40,7 @@ return [
             'collection-schedules:read-assigned',
             'collection-schedules:share-location',
             'collection-schedules:complete-assigned',
+            'waste-reports:read-local',
         ],
     ],
 ];

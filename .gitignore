@@ -21,3 +21,31 @@ npm-debug.log*
 .idea/
 .DS_Store
 Thumbs.db
+
+# Expo generated files
+.expo/
+.expo-export-check/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+vendor/
+
+# Build files
+dist/
+dist-ssr/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -198,7 +198,7 @@ export default function GameScreen({ request }) {
                     {
                       padding: 13,
                       opacity: locked ? 0.48 : 1,
-                      borderColor: selected ? '#a8ff6060' : colors.border,
+                      borderColor: selected ? '#63c9ff60' : colors.border,
                       backgroundColor: selected ? '#142b1d' : colors.surface,
                     },
                   ]}
@@ -237,9 +237,9 @@ export default function GameScreen({ request }) {
                       justifyContent: 'flex-start',
                       padding: 12,
                       borderWidth: 1,
-                      borderColor: selected ? '#a8ff6060' : colors.border,
+                      borderColor: selected ? '#63c9ff60' : colors.border,
                       borderRadius: 13,
-                      backgroundColor: selected ? '#a8ff6010' : colors.raised,
+                      backgroundColor: selected ? '#63c9ff10' : colors.raised,
                     },
                   ]}
                 >
@@ -347,7 +347,7 @@ export default function GameScreen({ request }) {
                         borderWidth: 1,
                         borderRadius: 12,
                         borderColor: selected ? colors.green : colors.border,
-                        backgroundColor: selected ? '#a8ff6010' : colors.raised,
+                        backgroundColor: selected ? '#63c9ff10' : colors.raised,
                       },
                     ]}
                   >

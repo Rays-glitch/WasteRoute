@@ -1,15 +1,15 @@
 import { StyleSheet } from 'react-native'
 
 export const colors = {
-  background: '#07130f',
-  surface: '#101f18',
-  raised: '#14271d',
-  border: 'rgba(204, 255, 221, 0.1)',
-  text: '#f1fff5',
-  muted: '#91a99a',
-  green: '#a8ff60',
-  greenDark: '#0c1b10',
-  mint: '#45d982',
+  background: '#07111d',
+  surface: '#101d2b',
+  raised: '#14263a',
+  border: 'rgba(196, 225, 255, 0.11)',
+  text: '#f2f8ff',
+  muted: '#93a9bf',
+  green: '#63c9ff',
+  greenDark: '#062139',
+  mint: '#50dfc0',
   blue: '#7abfff',
   orange: '#ffcb80',
   purple: '#c5a5ff',
@@ -70,9 +70,9 @@ export const styles = StyleSheet.create({
     position: 'relative',
     padding: 20,
     borderWidth: 1,
-    borderColor: 'rgba(168, 255, 96, 0.2)',
+    borderColor: 'rgba(99, 201, 255, 0.24)',
     borderRadius: 22,
-    backgroundColor: '#112b1c',
+    backgroundColor: '#10243b',
     gap: 12,
   },
   heroOrb: {
@@ -82,7 +82,7 @@ export const styles = StyleSheet.create({
     width: 150,
     height: 150,
     borderRadius: 100,
-    backgroundColor: '#1a5737',
+    backgroundColor: '#14558a',
     opacity: 0.55,
   },
   heroTitle: {
@@ -134,8 +134,8 @@ export const styles = StyleSheet.create({
   },
   secondaryButton: {
     borderWidth: 1,
-    borderColor: 'rgba(168, 255, 96, 0.25)',
-    backgroundColor: '#a8ff6012',
+    borderColor: 'rgba(99, 201, 255, 0.28)',
+    backgroundColor: '#63c9ff12',
   },
   secondaryButtonText: {
     color: colors.green,
@@ -161,8 +161,8 @@ export const styles = StyleSheet.create({
     lineHeight: 18,
   },
   successNotice: {
-    borderColor: '#45d9824a',
-    backgroundColor: '#45d9820d',
+    borderColor: '#50dfc04a',
+    backgroundColor: '#50dfc00d',
   },
   successText: {
     color: colors.success,
@@ -189,9 +189,9 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 6,
     borderWidth: 1,
-    borderColor: 'rgba(168, 255, 96, 0.2)',
+    borderColor: 'rgba(99, 201, 255, 0.2)',
     borderRadius: 20,
-    backgroundColor: '#a8ff6010',
+    backgroundColor: '#63c9ff10',
   },
   pillText: {
     color: colors.green,
@@ -216,7 +216,7 @@ export const styles = StyleSheet.create({
     height: 7,
     overflow: 'hidden',
     borderRadius: 10,
-    backgroundColor: '#293b2f',
+    backgroundColor: '#203b56',
   },
   progressFill: {
     height: '100%',
@@ -228,7 +228,7 @@ export const styles = StyleSheet.create({
     minHeight: 60,
     borderTopWidth: 1,
     borderColor: colors.border,
-    backgroundColor: '#0b1912',
+    backgroundColor: '#091624',
   },
   tab: {
     flex: 1,

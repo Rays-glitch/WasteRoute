@@ -15,9 +15,10 @@ const isPrivateLanHost = (host) => {
     || (octets[0] === 192 && octets[1] === 168)
 }
 const expoLanHost = isPrivateLanHost(developmentHost) ? developmentHost : null
+const fallbackHost = expoLanHost || (typeof window !== 'undefined' ? window.location.hostname : null)
 const API_BASE_URL = (
-  __DEV__ && expoLanHost
-    ? `http://${expoLanHost}:8000/api/v1`
+  __DEV__ && fallbackHost
+    ? `http://${fallbackHost}:8000/api/v1`
     : configuredApiUrl || 'http://localhost:8000/api/v1'
 ).replace(/\/+$/, '')
 

@@ -1,255 +1,194 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import {
   ActivityIndicator,
+  Pressable,
+  SafeAreaView,
+  StatusBar,
+  StyleSheet,
   Text,
-  TouchableOpacity,
   View,
 } from 'react-native'
-import { StatusBar } from 'expo-status-bar'
-import * as SecureStore from 'expo-secure-store'
-import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context'
-import { apiRequest } from './api'
-import LoginScreen from './screens/LoginScreen'
-import RegisterScreen from './screens/RegisterScreen'
-import HomeScreen from './screens/HomeScreen'
-import GameScreen from './screens/GameScreen'
-import ScheduleScreen from './screens/ScheduleScreen'
-import MRFScreen from './screens/MRFScreen'
-import ReportsScreen from './screens/ReportsScreen'
-import ProfileScreen from './screens/ProfileScreen'
-import MenroScreen from './screens/MenroScreen'
-import CollectorScreen from './screens/CollectorScreen'
-import { colors, styles } from './theme'
+import Constants from 'expo-constants'
+import * as Location from 'expo-location'
+import * as Speech from 'expo-speech'
+import { WebView } from 'react-native-webview'
+import NativeApp from './NativeApp'
 
-const SESSION_KEY = 'wasteroute_session'
-const allowedRoles = ['household', 'menro', 'collector']
-const navigation = {
-  household: [
-    { key: 'home', label: 'Home', icon: '⌂' },
-    { key: 'game', label: 'Play', icon: '✦' },
-    { key: 'schedule', label: 'Schedule', icon: '▦' },
-    { key: 'mrf', label: 'MRF', icon: '◎' },
-    { key: 'reports', label: 'Reports', icon: '☷' },
-    { key: 'profile', label: 'Profile', icon: '○' },
-  ],
-  menro: [
-    { key: 'overview', label: 'Overview', icon: '⌂' },
-    { key: 'schedules', label: 'Schedules', icon: '▦' },
-    { key: 'mrfs', label: 'MRFs', icon: '◎' },
-    { key: 'reports', label: 'Reports', icon: '☷' },
-  ],
-  collector: [
-    { key: 'overview', label: 'Overview', icon: '⌂' },
-    { key: 'routes', label: 'My routes', icon: '➤' },
-  ],
-}
+function getWebsiteUrl() {
+  const configuredUrl = process.env.EXPO_PUBLIC_WEB_URL?.trim()
+  if (configuredUrl) return configuredUrl.replace(/\/+$/, '')
 
-function firstTab(role) {
-  return navigation[role]?.[0]?.key || 'home'
-}
+  const expoHost = Constants.expoConfig?.hostUri
+  if (expoHost) {
+    const hostname = new URL(`http://${expoHost}`).hostname
+    return `http://${hostname}:5173`
+  }
 
-function roleTitle(role) {
-  return {
-    household: 'HOUSEHOLD ECO-PORTAL',
-    menro: 'MENRO CONTROL CENTER',
-    collector: 'COLLECTOR FIELD PORTAL',
-  }[role] || 'WASTE MANAGEMENT'
+  return null
 }
 
 export default function App() {
-  const [session, setSession] = useState(null)
-  const [activeTab, setActiveTab] = useState('home')
-  const [authScreen, setAuthScreen] = useState('login')
-  const [authNotice, setAuthNotice] = useState('')
-  const [sharedScheduleId, setSharedScheduleId] = useState(null)
-  const [booting, setBooting] = useState(true)
+  const websiteUrl = useMemo(getWebsiteUrl, [])
+  const [showNativeApp, setShowNativeApp] = useState(false)
+  const [failed, setFailed] = useState(false)
+  const [reloadKey, setReloadKey] = useState(0)
+  const webViewRef = useRef(null)
 
-  useEffect(() => {
-    let active = true
+  if (showNativeApp) return <NativeApp />
 
-    async function restoreSession() {
-      try {
-        const savedSession = await SecureStore.getItemAsync(SESSION_KEY)
-        if (!savedSession) return
-
-        const parsed = JSON.parse(savedSession)
-        if (!parsed.token || !parsed.user || !allowedRoles.includes(parsed.user.role)) {
-          await SecureStore.deleteItemAsync(SESSION_KEY)
-          return
-        }
-
-        try {
-          const user = await apiRequest('/user', { token: parsed.token })
-          const restoredUser = user?.user || user?.data?.user || user
-          if (active) {
-            setSession({ token: parsed.token, user: restoredUser })
-            setActiveTab(firstTab(restoredUser.role))
-          }
-        } catch (error) {
-          if (error.status === 401) {
-            await SecureStore.deleteItemAsync(SESSION_KEY)
-          } else if (active) {
-            setSession(parsed)
-            setActiveTab(firstTab(parsed.user.role))
-          }
-        }
-      } catch (error) {
-        await SecureStore.deleteItemAsync(SESSION_KEY)
-        console.warn('Could not restore the saved WasteRoute session.', error)
-      } finally {
-        if (active) setBooting(false)
-      }
-    }
-
-    restoreSession()
-    return () => {
-      active = false
-    }
-  }, [])
-
-  const logout = useCallback(async () => {
-    if (session?.token) {
-      if (session.user.role === 'collector' && sharedScheduleId) {
-        try {
-          await apiRequest(`/collector/collection-schedules/${sharedScheduleId}/location/stop`, {
-            method: 'POST',
-            token: session.token,
-          })
-        } catch (error) {
-          console.warn('Could not stop live location before signing out.', error)
-        }
-      }
-      try {
-        await apiRequest('/logout', { method: 'POST', token: session.token })
-      } catch (error) {
-        console.warn('Logout request failed; clearing this device session.', error)
-      }
-    }
-
-    await SecureStore.deleteItemAsync(SESSION_KEY)
-    setSharedScheduleId(null)
-    setSession(null)
-    setActiveTab('home')
-    setAuthScreen('login')
-  }, [session, sharedScheduleId])
-
-  const request = useCallback(async (endpoint, options = {}) => {
-    try {
-      return await apiRequest(endpoint, { ...options, token: session?.token })
-    } catch (error) {
-      if (error.status === 401) await logout()
-      throw error
-    }
-  }, [logout, session])
-
-  async function login(credentials) {
-    const response = await apiRequest('/login', {
-      method: 'POST',
-      body: JSON.stringify(credentials),
-    })
-    const result = response?.data || response
-    if (!result.token || !result.user) {
-      throw new Error('The login response is missing account information.')
-    }
-    if (!allowedRoles.includes(result.user.role)) {
-      throw new Error('This account role is not supported by the mobile app.')
-    }
-
-    const nextSession = { token: result.token, user: result.user }
-    await SecureStore.setItemAsync(SESSION_KEY, JSON.stringify(nextSession))
-    setSession(nextSession)
-    setActiveTab(firstTab(result.user.role))
-    setAuthNotice('')
-  }
-
-  function registered(email) {
-    setAuthScreen('login')
-    setAuthNotice(`Account created for ${email}. Sign in to continue.`)
-  }
-
-  const tabs = session ? navigation[session.user.role] || [] : []
-  const tabBar = (
-    <View style={styles.tabBar}>
-      {tabs.map((tab) => {
-        const selected = activeTab === tab.key
-        return (
-          <TouchableOpacity
-            accessibilityRole="tab"
-            accessibilityState={{ selected }}
-            key={tab.key}
-            onPress={() => setActiveTab(tab.key)}
-            style={styles.tab}
-          >
-            <Text style={[styles.tabIcon, { color: selected ? colors.green : colors.muted }]}>
-              {tab.icon}
-            </Text>
-            <Text style={[styles.tabLabel, selected && { color: colors.green }]}>
-              {tab.label}
-            </Text>
-          </TouchableOpacity>
-        )
-      })}
-    </View>
-  )
-
-  let screen = null
-  if (session?.user.role === 'household') {
-    if (activeTab === 'game') screen = <GameScreen request={request} />
-    else if (activeTab === 'schedule') screen = <ScheduleScreen request={request} />
-    else if (activeTab === 'mrf') screen = <MRFScreen request={request} />
-    else if (activeTab === 'reports') screen = <ReportsScreen request={request} />
-    else if (activeTab === 'profile') screen = <ProfileScreen user={session.user} request={request} />
-    else screen = <HomeScreen user={session.user} request={request} onNavigate={setActiveTab} />
-  } else if (session?.user.role === 'menro') {
-    screen = <MenroScreen section={activeTab} request={request} onNavigate={setActiveTab} />
-  } else if (session?.user.role === 'collector') {
-    screen = (
-      <CollectorScreen
-        page={activeTab}
-        request={request}
-        onSharingChange={setSharedScheduleId}
-      />
+  if (!websiteUrl) {
+    return (
+      <SafeAreaView style={styles.page}>
+        <StatusBar barStyle="light-content" />
+        <Message
+          title="Hindi makuha ang address ng laptop"
+          body="I-set ang EXPO_PUBLIC_WEB_URL sa mobile/.env, halimbawa http://192.168.0.186:5173, pagkatapos i-restart ang Expo."
+          action="Buksan ang native app"
+          onPress={() => setShowNativeApp(true)}
+        />
+      </SafeAreaView>
     )
   }
 
   return (
-    <SafeAreaProvider>
-      <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }}>
-        <StatusBar style="light" />
-        {booting ? (
-          <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
-            <ActivityIndicator color={colors.green} size="large" />
-          </View>
-        ) : session ? (
-          <>
-            <View style={[styles.row, { paddingHorizontal: 18, paddingVertical: 11, borderBottomWidth: 1, borderColor: colors.border }]}>
-              <View style={{ flex: 1 }}>
-                <Text style={styles.brand}>♻ Waste<Text style={styles.brandAccent}>Route</Text></Text>
-                <Text style={[styles.eyebrow, { fontSize: 8, marginTop: 2 }]}>{roleTitle(session.user.role)}</Text>
-              </View>
-              <TouchableOpacity accessibilityRole="button" onPress={logout} style={{ padding: 8 }}>
-                <Text style={{ color: colors.muted, fontSize: 11, fontWeight: '700' }}>Sign out</Text>
-              </TouchableOpacity>
-            </View>
-            <View style={{ flex: 1 }}>{screen}</View>
-            {tabBar}
-          </>
-        ) : authScreen === 'register' ? (
-          <RegisterScreen
-            onBack={() => setAuthScreen('login')}
-            onRegistered={registered}
-          />
-        ) : (
-          <LoginScreen
-            notice={authNotice}
-            onLogin={login}
-            onRegisterPress={() => {
-              setAuthNotice('')
-              setAuthScreen('register')
+    <SafeAreaView style={styles.page}>
+      <StatusBar barStyle="dark-content" />
+      {failed && (
+        <View style={styles.errorOverlay}>
+          <Message
+            title="Hindi ma-load ang WasteRoute website"
+            body={`Tiyaking nakaandar ang Vite sa laptop sa ${websiteUrl} at magka-connect ang phone at laptop sa network. Para gumana ang data, patakbuhin din ang Laravel API sa port 8000.`}
+            action="Subukan ulit"
+            onPress={() => {
+              setFailed(false)
+              setReloadKey((key) => key + 1)
             }}
+            secondaryAction="Buksan ang native app"
+            onSecondaryPress={() => setShowNativeApp(true)}
           />
+        </View>
+      )}
+      <WebView
+        ref={webViewRef}
+        key={reloadKey}
+        source={{ uri: websiteUrl }}
+        style={styles.webView}
+        javaScriptEnabled
+        domStorageEnabled
+        geolocationEnabled
+        onMessage={(event) => {
+          try {
+            const message = JSON.parse(event.nativeEvent.data)
+            if (['wasteroute_points_reward', 'wasteroute_test_reward'].includes(message?.type) && Number(message.points) > 0) {
+              Speech.stop()
+              Speech.speak(`Plus ${Number(message.points)} points!`, {
+                language: 'en-US',
+                rate: 0.92,
+                pitch: 1.2,
+                volume: 1,
+              })
+            }
+            if (message?.type === 'wasteroute_request_report_location') {
+              const sendLocation = async () => {
+                const permission = await Location.requestForegroundPermissionsAsync()
+                if (permission.status !== 'granted') throw new Error('Location permission was not granted.')
+                const location = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.High })
+                const payload = JSON.stringify({
+                  latitude: location.coords.latitude,
+                  longitude: location.coords.longitude,
+                  accuracy: location.coords.accuracy,
+                })
+                webViewRef.current?.injectJavaScript(`window.dispatchEvent(new CustomEvent('wasteroute-report-location', { detail: ${payload} })); true;`)
+              }
+              sendLocation().catch((error) => {
+                const payload = JSON.stringify({ error: error.message || 'Could not get your current location.' })
+                webViewRef.current?.injectJavaScript(`window.dispatchEvent(new CustomEvent('wasteroute-report-location', { detail: ${payload} })); true;`)
+              })
+            }
+            if (message?.type === 'wasteroute_request_mrf_location') {
+              const sendMrfLocation = async () => {
+                const permission = await Location.requestForegroundPermissionsAsync()
+                if (permission.status !== 'granted') throw new Error('Location permission was not granted.')
+                const location = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.High })
+                const payload = JSON.stringify({ latitude: location.coords.latitude, longitude: location.coords.longitude })
+                webViewRef.current?.injectJavaScript(`window.dispatchEvent(new CustomEvent('wasteroute-mrf-location', { detail: ${payload} })); true;`)
+              }
+              sendMrfLocation().catch((error) => {
+                const payload = JSON.stringify({ error: error.message || 'Could not get your current location.' })
+                webViewRef.current?.injectJavaScript(`window.dispatchEvent(new CustomEvent('wasteroute-mrf-location', { detail: ${payload} })); true;`)
+              })
+            }
+          } catch {
+            // Ignore unrelated or malformed WebView messages.
+          }
+        }}
+        startInLoadingState
+        renderLoading={() => (
+          <View style={styles.loading}>
+            <ActivityIndicator size="large" color="#20c5e8" />
+            <Text style={styles.loadingText}>Binubuksan ang WasteRoute...</Text>
+          </View>
         )}
-      </SafeAreaView>
-    </SafeAreaProvider>
+        onError={() => setFailed(true)}
+        onHttpError={(event) => {
+          if (event.nativeEvent.statusCode >= 500) setFailed(true)
+        }}
+      />
+    </SafeAreaView>
   )
 }
+
+function Message({ title, body, action, onPress, secondaryAction, onSecondaryPress }) {
+  return (
+    <View style={styles.message}>
+      <Text style={styles.brand}>Waste<Text style={styles.brandAccent}>Route</Text></Text>
+      <Text style={styles.title}>{title}</Text>
+      <Text style={styles.body}>{body}</Text>
+      <Pressable accessibilityRole="button" style={styles.button} onPress={onPress}>
+        <Text style={styles.buttonText}>{action}</Text>
+      </Pressable>
+      {secondaryAction && (
+        <Pressable accessibilityRole="button" onPress={onSecondaryPress} style={styles.secondaryButton}>
+          <Text style={styles.secondaryText}>{secondaryAction}</Text>
+        </Pressable>
+      )}
+    </View>
+  )
+}
+
+const styles = StyleSheet.create({
+  page: { flex: 1, backgroundColor: '#07141c' },
+  webView: { flex: 1, backgroundColor: '#07141c' },
+  loading: {
+    ...StyleSheet.absoluteFillObject,
+    zIndex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 12,
+    backgroundColor: '#07141c',
+  },
+  loadingText: { color: '#d7e6ed', fontSize: 15 },
+  errorOverlay: {
+    ...StyleSheet.absoluteFillObject,
+    zIndex: 2,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 24,
+    backgroundColor: '#07141c',
+  },
+  message: { width: '100%', maxWidth: 480, alignSelf: 'center' },
+  brand: { color: '#f4fbff', fontSize: 26, fontWeight: '800', marginBottom: 28 },
+  brandAccent: { color: '#20c5e8' },
+  title: { color: '#f4fbff', fontSize: 22, fontWeight: '700', marginBottom: 10 },
+  body: { color: '#b6c8d1', fontSize: 15, lineHeight: 23, marginBottom: 22 },
+  button: {
+    alignItems: 'center',
+    backgroundColor: '#20c5e8',
+    borderRadius: 12,
+    paddingVertical: 14,
+    paddingHorizontal: 18,
+  },
+  buttonText: { color: '#05212b', fontWeight: '800', fontSize: 15 },
+  secondaryButton: { alignItems: 'center', padding: 14, marginTop: 6 },
+  secondaryText: { color: '#87def0', fontWeight: '700' },
+})

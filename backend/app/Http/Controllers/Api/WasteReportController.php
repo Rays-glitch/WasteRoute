@@ -73,6 +73,8 @@ class WasteReportController extends Controller
             ],
             'quantity_kg' => ['required', 'numeric', 'gt:0', 'max:999999'],
             'description' => ['nullable', 'string', 'max:2000'],
+            'latitude' => ['required', 'numeric', 'between:-90,90'],
+            'longitude' => ['required', 'numeric', 'between:-180,180'],
         ]);
 
         $household = $request->user()->household;
@@ -89,6 +91,30 @@ class WasteReportController extends Controller
             'message' => 'Waste report submitted successfully.',
             'data' => $report,
         ], 201);
+    }
+
+    // Collector: view active reports only in barangays on their assigned routes.
+    public function collectorReports(Request $request)
+    {
+        $this->authorize('viewCollectorReports', WasteReport::class);
+
+        $barangays = $request->user()->assignedCollectionSchedules()
+            ->distinct()
+            ->pluck('barangay');
+
+        if ($barangays->isEmpty()) {
+            return WasteReportResource::collection(collect());
+        }
+
+        $reports = WasteReport::with('household.user')
+            ->whereIn('status', ['pending', 'approved'])
+            ->whereNotNull('latitude')
+            ->whereNotNull('longitude')
+            ->whereHas('household', fn ($query) => $query->whereIn('barangay', $barangays))
+            ->latest()
+            ->get();
+
+        return WasteReportResource::collection($reports);
     }
 
     // Household: View sariling report ng pipol

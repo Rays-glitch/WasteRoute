@@ -38,4 +38,9 @@ class Household extends Model
     {
         return $this->hasMany(WasteReport::class);
     }
+
+    public function mrfSuggestions(): HasMany
+    {
+        return $this->hasMany(MRFSuggestion::class);
+    }
 }
